@@ -2,7 +2,7 @@
 
 COMPOSE := docker compose
 
-.PHONY: up migrate health test down clean
+.PHONY: up migrate seed health test down clean
 
 up:
 	$(COMPOSE) up -d --build --wait
@@ -10,6 +10,9 @@ up:
 
 migrate:
 	$(COMPOSE) run --rm support alembic upgrade head
+
+seed:
+	$(COMPOSE) run --rm support python scripts/seed.py
 
 health:
 	@$(COMPOSE) ps
