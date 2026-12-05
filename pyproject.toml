@@ -1,0 +1,32 @@
+[project]
+name = "nimbusdesk-support"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "GS", email = "ht1893vb@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.165.1",
+    "httpx>=0.29.0",
+    "openai>=3.65.0",
+    "pgvector>=0.5.1",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+nimbusdesk-support = "nimbusdesk_support:main"
+
+[build-system]
+requires = ["uv_build>=0.12.8,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+]
