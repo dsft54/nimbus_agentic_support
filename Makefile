@@ -1,0 +1,29 @@
+.DEFAULT_GOAL := up
+
+COMPOSE := docker compose
+
+.PHONY: up health test down clean
+
+up:
+	$(COMPOSE) up -d --build --wait
+
+health:
+	@$(COMPOSE) ps
+	@printf 'Support liveness: '
+	@curl --max-time 6 --fail --silent --show-error http://127.0.0.1:8000/health
+	@printf '\nSupport dependencies: '
+	@curl --max-time 6 --fail --silent --show-error http://127.0.0.1:8000/health/dependencies
+	@printf '\nDomain liveness: '
+	@curl --max-time 6 --fail --silent --show-error http://127.0.0.1:8002/health
+	@printf '\nDomain dependencies: '
+	@curl --max-time 6 --fail --silent --show-error http://127.0.0.1:8002/health/dependencies
+	@printf '\n'
+
+test:
+	uv run pytest -q
+
+down:
+	$(COMPOSE) down --remove-orphans
+
+clean:
+	$(COMPOSE) down --volumes --remove-orphans
