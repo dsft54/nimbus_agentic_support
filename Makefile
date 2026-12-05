@@ -2,10 +2,14 @@
 
 COMPOSE := docker compose
 
-.PHONY: up health test down clean
+.PHONY: up migrate health test down clean
 
 up:
 	$(COMPOSE) up -d --build --wait
+	$(COMPOSE) run --rm support alembic upgrade head
+
+migrate:
+	$(COMPOSE) run --rm support alembic upgrade head
 
 health:
 	@$(COMPOSE) ps

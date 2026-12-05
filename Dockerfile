@@ -14,6 +14,9 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --locked --no-dev --no-editable
 
+COPY alembic.ini ./
+COPY alembic ./alembic
+
 ENV PATH="/app/.venv/bin:${PATH}"
 
 EXPOSE 8000
