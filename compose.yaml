@@ -19,6 +19,8 @@ services:
   support:
     build: .
     command: ["uvicorn", "nimbusdesk_support.app:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER:-nimbusdesk}:${POSTGRES_PASSWORD:-nimbusdesk_local_only}@postgres:5432/${POSTGRES_DB:-nimbusdesk}"
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -34,6 +36,8 @@ services:
   domain:
     build: .
     command: ["uvicorn", "nimbusdesk_support.domain_service:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER:-nimbusdesk}:${POSTGRES_PASSWORD:-nimbusdesk_local_only}@postgres:5432/${POSTGRES_DB:-nimbusdesk}"
     ports:
       - "127.0.0.1:8002:8002"
     depends_on:
