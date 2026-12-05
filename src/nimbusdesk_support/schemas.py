@@ -10,3 +10,13 @@ class AccountResponse(BaseModel):
     region: str
     storage_used_gib: int
     storage_limit_gib: int
+
+
+class ServiceStatusResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    service_id: str
+    region: str
+    status: str
+    incident_id: str | None
+    description: str
