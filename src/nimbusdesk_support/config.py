@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,6 +17,7 @@ class Settings(BaseSettings):
     )
     database_connect_timeout_seconds: float = 2.0
     database_health_timeout_seconds: float = 2.0
+    auth_tokens: dict[str, str] = Field(default_factory=dict)
 
 
 @lru_cache
