@@ -1,5 +1,6 @@
 from nimbusdesk_support.models import (
     Base,
+    KnowledgeDocument,
     MemoryRecord,
     TicketProposal,
     ServiceStatus,
@@ -19,6 +20,8 @@ def test_domain_tables_registered() -> None:
         "ticket_proposals",
         "memory_records",
         "memory_embeddings",
+        "knowledge_documents",
+        "knowledge_chunks",
     }
 
 
@@ -55,3 +58,11 @@ def test_memory_key_is_unique_per_user() -> None:
         for constraint in MemoryRecord.__table__.constraints
     }
     assert "uq_memory_records_user_key" in constraints
+
+
+def test_only_one_current_document_version_is_allowed() -> None:
+    indexes = {
+        index.name: index
+        for index in KnowledgeDocument.__table__.indexes
+    }
+    assert indexes["uq_knowledge_documents_current"].unique

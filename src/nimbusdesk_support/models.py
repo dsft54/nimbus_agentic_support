@@ -4,12 +4,14 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     Integer,
     String,
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from pgvector.sqlalchemy import Vector
@@ -231,4 +233,75 @@ class MemoryEmbedding(Base):
         DateTime(timezone=True),
         server_default=func.now(),
         onupdate=func.now(),
+    )
+
+
+class KnowledgeDocument(Base):
+    __tablename__ = "knowledge_documents"
+    __table_args__ = (
+        CheckConstraint(
+            "scope IN ('public', 'tenant', 'operator')",
+            name="ck_knowledge_documents_scope",
+        ),
+        CheckConstraint(
+            "status IN ('current', 'obsolete')",
+            name="ck_knowledge_documents_status",
+        ),
+        CheckConstraint(
+            "source_kind IN ('manual', 'imported_note')",
+            name="ck_knowledge_documents_source_kind",
+        ),
+        CheckConstraint(
+            "(scope = 'public' AND tenant_id IS NULL) OR "
+            "(scope IN ('tenant', 'operator') AND tenant_id IS NOT NULL)",
+            name="ck_knowledge_documents_scope_tenant",
+        ),
+        Index(
+            "uq_knowledge_documents_current",
+            "document_id",
+            unique=True,
+            postgresql_where=text("status = 'current'"),
+        ),
+    )
+
+    document_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    version: Mapped[int] = mapped_column(Integer, primary_key=True)
+    title: Mapped[str] = mapped_column(String(256))
+    text: Mapped[str] = mapped_column(Text)
+    scope: Mapped[str] = mapped_column(String(16))
+    tenant_id: Mapped[str | None] = mapped_column(
+        ForeignKey("accounts.tenant_id", ondelete="RESTRICT"),
+    )
+    status: Mapped[str] = mapped_column(String(16))
+    source_kind: Mapped[str] = mapped_column(String(32))
+    content_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
+
+class KnowledgeChunk(Base):
+    __tablename__ = "knowledge_chunks"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["document_id", "version"],
+            [
+                "knowledge_documents.document_id",
+                "knowledge_documents.version",
+            ],
+            ondelete="CASCADE",
+        ),
+    )
+
+    document_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    version: Mapped[int] = mapped_column(Integer, primary_key=True)
+    chunk_id: Mapped[str] = mapped_column(String(128), primary_key=True)
+    ordinal: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    content_hash: Mapped[str] = mapped_column(String(64))
+    embedding: Mapped[list[float]] = mapped_column(Vector(384))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
     )
