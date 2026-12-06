@@ -22,6 +22,7 @@ services:
     environment:
       DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER:-nimbusdesk}:${POSTGRES_PASSWORD:-nimbusdesk_local_only}@postgres:5432/${POSTGRES_DB:-nimbusdesk}"
       AUTH_TOKENS: ${AUTH_TOKENS}
+      DOMAIN_SERVICE_URL: "http://domain:8002"
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

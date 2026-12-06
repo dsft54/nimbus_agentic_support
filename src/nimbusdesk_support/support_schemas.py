@@ -21,3 +21,9 @@ class TicketProposalResponse(BaseModel):
     content_hash: str
     status: str
     ticket_id: str | None
+
+
+class TicketConfirmationResponse(BaseModel):
+    proposal_id: str
+    ticket_id: str
+    status: str

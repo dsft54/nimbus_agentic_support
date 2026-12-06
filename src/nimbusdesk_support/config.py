@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     database_connect_timeout_seconds: float = 2.0
     database_health_timeout_seconds: float = 2.0
     auth_tokens: dict[str, str] = Field(default_factory=dict)
+    domain_service_url: str = "http://localhost:8002"
+    domain_request_timeout_seconds: float = 10.0
 
 
 @lru_cache
