@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from nimbusdesk_support.auth import get_current_identity
 from nimbusdesk_support.database import get_session
+from nimbusdesk_support.memory_index import index_memory
 from nimbusdesk_support.memory_schemas import (
     MemoryResponse,
     MemoryValueRequest,
@@ -56,11 +57,7 @@ async def put_memory(
     )
     record = (await session.execute(statement)).scalar_one()
 
-    await session.execute(
-        delete(MemoryEmbedding).where(
-            MemoryEmbedding.memory_id == record.memory_id
-        )
-    )
+    await index_memory(session, record)
     await session.commit()
     return record
 

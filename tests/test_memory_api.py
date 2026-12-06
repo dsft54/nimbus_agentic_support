@@ -1,3 +1,4 @@
+import pytest
 from collections.abc import AsyncIterator
 from unittest.mock import AsyncMock, MagicMock
 
@@ -10,6 +11,21 @@ from nimbusdesk_support.auth import get_current_identity
 from nimbusdesk_support.database import get_session
 from nimbusdesk_support.models import Identity, MemoryRecord
 
+
+@pytest.fixture(autouse=True)
+def disable_real_memory_indexing(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async def fake_index_memory(
+        session: AsyncSession,
+        record: MemoryRecord,
+    ) -> None:
+        return None
+
+    monkeypatch.setattr(
+        "nimbusdesk_support.memory_api.index_memory",
+        fake_index_memory,
+    )
 
 def result_with(value: object, one: bool = False) -> MagicMock:
     result = MagicMock()

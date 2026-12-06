@@ -23,11 +23,14 @@ services:
       DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER:-nimbusdesk}:${POSTGRES_PASSWORD:-nimbusdesk_local_only}@postgres:5432/${POSTGRES_DB:-nimbusdesk}"
       AUTH_TOKENS: ${AUTH_TOKENS}
       DOMAIN_SERVICE_URL: "http://domain:8002"
+      HF_HOME: "/cache/huggingface"
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
+    volumes:
+      - huggingface_cache:/cache/huggingface
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 3s
@@ -57,3 +60,5 @@ services:
 volumes:
   postgres_data:
     name: nimbusdesk_postgres_data
+  huggingface_cache:
+    name: nimbusdesk_huggingface_cache
