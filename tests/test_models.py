@@ -1,5 +1,6 @@
 from nimbusdesk_support.models import (
     Base,
+    MemoryRecord,
     TicketProposal,
     ServiceStatus,
     Ticket,
@@ -16,6 +17,8 @@ def test_domain_tables_registered() -> None:
         "ticket_creation_requests",
         "conversations",
         "ticket_proposals",
+        "memory_records",
+        "memory_embeddings",
     }
 
 
@@ -44,3 +47,11 @@ def test_ticket_proposal_revision_is_unique_per_conversation() -> None:
         for constraint in TicketProposal.__table__.constraints
     }
     assert "uq_ticket_proposals_conversation_revision" in constraints
+
+
+def test_memory_key_is_unique_per_user() -> None:
+    constraints = {
+        constraint.name
+        for constraint in MemoryRecord.__table__.constraints
+    }
+    assert "uq_memory_records_user_key" in constraints
