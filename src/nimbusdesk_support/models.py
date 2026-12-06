@@ -102,3 +102,25 @@ class Ticket(Base):
         DateTime(timezone=True),
         server_default=func.now(),
     )
+
+
+class TicketCreationRequest(Base):
+    __tablename__ = "ticket_creation_requests"
+
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("identities.user_id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    idempotency_key: Mapped[str] = mapped_column(
+        String(128),
+        primary_key=True,
+    )
+    request_hash: Mapped[str] = mapped_column(String(64))
+    ticket_id: Mapped[str] = mapped_column(
+        ForeignKey("tickets.ticket_id", ondelete="RESTRICT"),
+        unique=True,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
