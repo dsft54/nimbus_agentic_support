@@ -158,7 +158,9 @@ async def prepare_request(
         role="user",
         content=normalized_text,
     )
-    session.add_all([request, user_message])
+    session.add(request)
+    await session.flush()
+    session.add(user_message)
     await session.commit()
 
     return PreparedRequest(record=request, replay=False)

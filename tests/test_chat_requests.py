@@ -16,6 +16,7 @@ from nimbusdesk_support.models import (
 
 
 def result_with(value: object) -> MagicMock:
+    
     result = MagicMock()
     result.scalar_one_or_none.return_value = value
     return result
@@ -74,7 +75,8 @@ async def test_new_request_creates_request_and_user_message() -> None:
     assert prepared.replay is False
     assert prepared.record.state == "running"
     assert prepared.record.attempt == 1
-    session.add_all.assert_called_once()
+    assert session.add.call_count == 2
+    session.flush.assert_awaited_once()
     session.commit.assert_awaited_once()
 
 

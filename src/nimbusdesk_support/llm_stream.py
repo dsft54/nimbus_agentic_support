@@ -15,6 +15,7 @@ async def stream_chat_completion(
     messages: list[ChatCompletionMessageParam],
     prompt_version: str = "support-v1",
     client: AsyncOpenAI | None = None,
+    metrics: dict[str, int] | None = None,
 ) -> AsyncIterator[str]:
     settings = get_settings()
     active_client = client or get_llm_client()
@@ -56,6 +57,13 @@ async def stream_chat_completion(
                             ),
                         }
                     )
+                    if metrics is not None:
+                        metrics["input_tokens"] = (
+                            chunk.usage.prompt_tokens
+                        )
+                        metrics["output_tokens"] = (
+                            chunk.usage.completion_tokens
+                        )
 
                 if not chunk.choices:
                     continue
