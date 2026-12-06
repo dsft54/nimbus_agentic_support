@@ -144,6 +144,10 @@ async def confirm_ticket_proposal(
             pattern=r"^[A-Za-z0-9._~-]+$",
         ),
     ],
+    test_fault: Annotated[
+        str | None,
+        Header(alias="X-Test-Fault"),
+    ] = None,
 ) -> TicketConfirmationResponse:
     if credentials is None:
         raise HTTPException(status_code=401, detail="Missing bearer token")
@@ -224,13 +228,17 @@ async def confirm_ticket_proposal(
         )
 
     try:
+        domain_headers = {
+            "Authorization": f"Bearer {credentials.credentials}",
+            "Idempotency-Key": idempotency_key,
+        }
+        if test_fault is not None:
+            domain_headers["X-Test-Fault"] = test_fault
+
         response = await client.post(
             "/v1/tickets",
             json=payload.model_dump(mode="json"),
-            headers={
-                "Authorization": f"Bearer {credentials.credentials}",
-                "Idempotency-Key": idempotency_key,
-            },
+            headers=domain_headers,
         )
     except httpx.RequestError:
         raise HTTPException(

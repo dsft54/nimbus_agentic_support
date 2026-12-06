@@ -20,6 +20,7 @@ class Settings(BaseSettings):
     auth_tokens: dict[str, str] = Field(default_factory=dict)
     domain_service_url: str = "http://localhost:8002"
     domain_request_timeout_seconds: float = 10.0
+    enable_test_faults: bool = False
 
 
 @lru_cache

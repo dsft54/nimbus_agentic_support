@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from nimbusdesk_support.auth import get_current_identity
 from nimbusdesk_support.database import get_session
+from nimbusdesk_support.faults import LostWriteResponseMiddleware
 from nimbusdesk_support.health import router as health_router
 from nimbusdesk_support.ticket_creation import router as ticket_creation_router
 from nimbusdesk_support.models import (
@@ -22,6 +23,7 @@ from nimbusdesk_support.schemas import (
 
 app = FastAPI(title="NimbusDesk Domain Service", version="0.1.0")
 app.include_router(health_router)
+app.add_middleware(LostWriteResponseMiddleware)
 app.include_router(ticket_creation_router)
 
 
