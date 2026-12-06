@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 
 from nimbusdesk_support.health import router as health_router
+from nimbusdesk_support.support_api import router as support_router
 
 app = FastAPI(title="NimbusDesk Support", version="0.1.0")
 app.include_router(health_router)
+app.include_router(support_router)
 
 
 @app.get("/health")
