@@ -31,6 +31,10 @@ health:
 	@curl --max-time 6 --fail --silent --show-error http://127.0.0.1:8002/health
 	@printf '\nDomain dependencies: '
 	@curl --max-time 6 --fail --silent --show-error http://127.0.0.1:8002/health/dependencies
+	@printf 'Jaeger UI: '
+	@curl --retry 10 --retry-delay 1 --retry-all-errors --max-time 2 \
+	  --fail --silent --show-error --output /dev/null \
+	  --write-out 'HTTP %{http_code}' http://127.0.0.1:16686/
 	@printf '\n'
 
 test:

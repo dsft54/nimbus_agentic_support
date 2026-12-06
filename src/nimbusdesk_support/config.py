@@ -21,6 +21,8 @@ class Settings(BaseSettings):
     domain_service_url: str = "http://localhost:8002"
     domain_request_timeout_seconds: float = 10.0
     enable_test_faults: bool = False
+    otel_enabled: bool = False
+    otlp_endpoint: str = "http://localhost:4318"
 
 
 @lru_cache

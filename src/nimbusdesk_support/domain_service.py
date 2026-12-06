@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from nimbusdesk_support.auth import get_current_identity
 from nimbusdesk_support.database import get_session
+from nimbusdesk_support.telemetry import configure_telemetry
 from nimbusdesk_support.faults import LostWriteResponseMiddleware
 from nimbusdesk_support.health import router as health_router
 from nimbusdesk_support.ticket_creation import router as ticket_creation_router
@@ -99,3 +100,5 @@ async def read_ticket(
         raise HTTPException(status_code=404, detail="Ticket not found")
 
     return ticket
+
+configure_telemetry(app, "nimbusdesk-domain")

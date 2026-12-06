@@ -24,11 +24,15 @@ services:
       AUTH_TOKENS: ${AUTH_TOKENS}
       DOMAIN_SERVICE_URL: "http://domain:8002"
       HF_HOME: "/cache/huggingface"
+      OTEL_ENABLED: "true"
+      OTLP_ENDPOINT: http://jaeger:4318
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
+      jaeger:
+        condition: service_started
     volumes:
       - huggingface_cache:/cache/huggingface
     healthcheck:
@@ -45,16 +49,27 @@ services:
       DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER:-nimbusdesk}:${POSTGRES_PASSWORD:-nimbusdesk_local_only}@postgres:5432/${POSTGRES_DB:-nimbusdesk}"
       AUTH_TOKENS: ${AUTH_TOKENS}
       ENABLE_TEST_FAULTS: ${ENABLE_TEST_FAULTS:-false}
+      OTEL_ENABLED: "true"
+      OTLP_ENDPOINT: http://jaeger:4318
     ports:
       - "127.0.0.1:8002:8002"
     depends_on:
       postgres:
         condition: service_healthy
+      jaeger:
+        condition: service_started
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
       interval: 3s
       timeout: 2s
       retries: 20
+    restart: unless-stopped
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    ports:
+      - "127.0.0.1:16686:16686"
+      - "127.0.0.1:4318:4318"
     restart: unless-stopped
 
 volumes:
