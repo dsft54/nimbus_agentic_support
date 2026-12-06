@@ -5,10 +5,12 @@ from nimbusdesk_support.memory_api import router as memory_router
 from nimbusdesk_support.support_api import router as support_router
 from nimbusdesk_support.knowledge_api import router as knowledge_router
 from nimbusdesk_support.telemetry import configure_telemetry
+from nimbusdesk_support.llm_api import router as llm_router
 
 
 app = FastAPI(title="NimbusDesk Support", version="0.1.0")
 app.include_router(health_router)
+app.include_router(llm_router)
 app.include_router(knowledge_router)
 app.include_router(memory_router)
 app.include_router(support_router)

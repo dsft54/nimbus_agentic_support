@@ -23,6 +23,10 @@ class Settings(BaseSettings):
     enable_test_faults: bool = False
     otel_enabled: bool = False
     otlp_endpoint: str = "http://localhost:4318"
+    llm_base_url: str = "http://localhost:8001/v1"
+    llm_model: str = "qwen2.5-7b-instruct"
+    llm_api_key: str = "local-only"
+    llm_timeout_seconds: float = 60.0
 
 
 @lru_cache
