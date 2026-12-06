@@ -5,9 +5,8 @@ from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from nimbusdesk_support.embeddings import embed_passage
-from nimbusdesk_support.models import MemoryEmbedding, MemoryRecord
 from nimbusdesk_support.embeddings import embed_passage, embed_query
+from nimbusdesk_support.models import MemoryEmbedding, MemoryRecord
 
 
 async def index_memory(
