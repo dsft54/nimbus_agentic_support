@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     llm_model: str = "qwen2.5-7b-instruct"
     llm_api_key: str = "local-only"
     llm_timeout_seconds: float = 60.0
+    llm_temperature: float = 0.0
+    llm_max_output_tokens: int = 512
 
 
 @lru_cache
