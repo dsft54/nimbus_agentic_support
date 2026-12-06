@@ -1,0 +1,129 @@
+import json
+import time
+
+import httpx
+from opentelemetry import trace
+from pydantic import ValidationError
+
+from nimbusdesk_support.agent_tools import (
+    EmptyToolArguments,
+    ServiceStatusArguments,
+    TicketArguments,
+)
+
+tracer = trace.get_tracer(__name__)
+
+
+class ToolExecutor:
+    def __init__(
+        self,
+        client: httpx.AsyncClient,
+        bearer_token: str,
+    ) -> None:
+        self.client = client
+        self.headers = {"Authorization": f"Bearer {bearer_token}"}
+
+    async def execute(
+        self,
+        name: str,
+        raw_arguments: str,
+    ) -> dict[str, object]:
+        started = time.perf_counter()
+        with tracer.start_as_current_span("tool.call") as span:
+            span.set_attribute("nimbusdesk.tool.name", name)
+            span.set_attribute(
+                "nimbusdesk.tool.arguments",
+                raw_arguments[:2000],
+            )
+
+            if name not in {
+                "get_account",
+                "get_service_status",
+                "get_ticket",
+            }:
+                return self.finish_span(
+                    span,
+                    started,
+                    {"error": "unknown_tool"},
+                )
+
+            try:
+                arguments = json.loads(raw_arguments)
+                if not isinstance(arguments, dict):
+                    raise TypeError("Tool arguments must be an object")
+
+                if name == "get_account":
+                    EmptyToolArguments.model_validate(arguments)
+                    response = await self.client.get(
+                        "/v1/account",
+                        headers=self.headers,
+                    )
+                elif name == "get_service_status":
+                    validated = ServiceStatusArguments.model_validate(
+                        arguments
+                    )
+                    response = await self.client.get(
+                        f"/v1/services/{validated.service_id}/status",
+                        headers=self.headers,
+                    )
+                else:
+                    validated_ticket = TicketArguments.model_validate(
+                        arguments
+                    )
+                    response = await self.client.get(
+                        f"/v1/tickets/{validated_ticket.ticket_id}",
+                        headers=self.headers,
+                    )
+            except (
+                json.JSONDecodeError,
+                ValidationError,
+                TypeError,
+            ):
+                return self.finish_span(
+                    span,
+                    started,
+                    {"error": "invalid_tool_arguments"},
+                )
+            except httpx.RequestError:
+                return self.finish_span(
+                    span,
+                    started,
+                    {"error": "domain_unavailable"},
+                )
+
+            if response.status_code >= 400:
+                result: dict[str, object] = {
+                    "error": "domain_request_failed",
+                    "status_code": response.status_code,
+                }
+            else:
+                try:
+                    payload = response.json()
+                except ValueError:
+                    payload = None
+                if not isinstance(payload, dict):
+                    result = {"error": "invalid_domain_response"}
+                else:
+                    result = payload
+
+            return self.finish_span(span, started, result)
+
+    @staticmethod
+    def finish_span(
+        span: trace.Span,
+        started: float,
+        result: dict[str, object],
+    ) -> dict[str, object]:
+        span.set_attribute(
+            "nimbusdesk.tool.success",
+            "error" not in result,
+        )
+        span.set_attribute(
+            "nimbusdesk.tool.duration_ms",
+            (time.perf_counter() - started) * 1000,
+        )
+        span.set_attribute(
+            "nimbusdesk.tool.result",
+            json.dumps(result, ensure_ascii=False)[:8000],
+        )
+        return result

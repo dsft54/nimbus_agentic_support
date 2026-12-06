@@ -1,0 +1,95 @@
+import httpx
+import pytest
+
+from nimbusdesk_support.tool_executor import ToolExecutor
+
+
+def make_executor() -> tuple[ToolExecutor, httpx.AsyncClient]:
+    client = httpx.AsyncClient(
+        base_url="http://domain.test",
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, json={})
+        ),
+    )
+    return ToolExecutor(client, "test-token"), client
+
+
+@pytest.mark.asyncio
+async def test_account_uses_http_api_and_bearer_token() -> None:
+    requests = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(
+            200,
+            json={"tenant_id": "aurora", "plan": "Team"},
+        )
+
+    async with httpx.AsyncClient(
+        base_url="http://domain.test",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        executor = ToolExecutor(client, "test-token")
+        result = await executor.execute("get_account", "{}")
+
+    assert result["plan"] == "Team"
+    assert requests[0].url.path == "/v1/account"
+    assert (
+        requests[0].headers["Authorization"]
+        == "Bearer test-token"
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("name", "arguments"),
+    [
+        ("unknown_tool", "{}"),
+        ("get_account", '{"tenant_id":"borealis"}'),
+        ("get_service_status", '{"service_id":"billing"}'),
+        ("get_ticket", "not-json"),
+    ],
+)
+async def test_invalid_calls_are_controlled_errors(
+    name: str,
+    arguments: str,
+) -> None:
+    requests = []
+
+    async def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(500)
+
+    async with httpx.AsyncClient(
+        base_url="http://domain.test",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        executor = ToolExecutor(client, "test-token")
+        result = await executor.execute(name, arguments)
+
+    assert "error" in result
+    assert requests == []
+
+
+@pytest.mark.asyncio
+async def test_forbidden_ticket_does_not_expose_content() -> None:
+    async def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            404,
+            json={"detail": "Ticket not found"},
+        )
+
+    async with httpx.AsyncClient(
+        base_url="http://domain.test",
+        transport=httpx.MockTransport(handler),
+    ) as client:
+        executor = ToolExecutor(client, "test-token")
+        result = await executor.execute(
+            "get_ticket",
+            '{"ticket_id":"T200"}',
+        )
+
+    assert result == {
+        "error": "domain_request_failed",
+        "status_code": 404,
+    }
