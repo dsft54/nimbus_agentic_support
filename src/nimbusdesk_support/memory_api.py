@@ -2,16 +2,27 @@ import uuid
 from datetime import UTC, datetime
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Response
+from fastapi import (
+    APIRouter,
+    Depends,
+    HTTPException,
+    Path,
+    Query,
+    Response,
+)
 from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nimbusdesk_support.auth import get_current_identity
 from nimbusdesk_support.database import get_session
-from nimbusdesk_support.memory_index import index_memory
+from nimbusdesk_support.memory_index import (
+    index_memory,
+    search_memory_records,
+)
 from nimbusdesk_support.memory_schemas import (
     MemoryResponse,
+    MemorySearchResponse,
     MemoryValueRequest,
 )
 from nimbusdesk_support.models import (
@@ -60,6 +71,31 @@ async def put_memory(
     await index_memory(session, record)
     await session.commit()
     return record
+
+
+@router.get("/v1/memory", response_model=list[MemorySearchResponse])
+async def search_memory(
+    identity: Annotated[Identity, Depends(get_current_identity)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    query: Annotated[str, Query(min_length=1, max_length=1000)],
+    limit: Annotated[int, Query(ge=1, le=10)] = 3,
+) -> list[MemorySearchResponse]:
+    matches = await search_memory_records(
+        session,
+        identity.user_id,
+        query,
+        limit,
+    )
+    return [
+        MemorySearchResponse(
+            memory_id=match.record.memory_id,
+            memory_key=match.record.memory_key,
+            value=match.record.value,
+            version=match.record.version,
+            similarity=match.similarity,
+        )
+        for match in matches
+    ]
 
 
 @router.get("/v1/memory/{memory_key}", response_model=MemoryResponse)

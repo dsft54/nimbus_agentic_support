@@ -14,3 +14,11 @@ class MemoryResponse(BaseModel):
     memory_key: str
     value: str
     version: int
+
+
+class MemorySearchResponse(BaseModel):
+    memory_id: str
+    memory_key: str
+    value: str
+    version: int
+    similarity: float
