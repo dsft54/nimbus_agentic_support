@@ -1,4 +1,5 @@
 import asyncio
+import argparse
 import json
 from pathlib import Path
 
@@ -20,8 +21,8 @@ from nimbusdesk_support.models import (
 DATA_FILE = Path(__file__).resolve().parents[1] / "data" / "knowledge.jsonl"
 
 
-async def index_knowledge() -> None:
-    documents = read_knowledge_jsonl(DATA_FILE)
+async def index_knowledge(path: Path = DATA_FILE) -> None:
+    documents = read_knowledge_jsonl(path)
     indexed_versions = 0
     indexed_chunks = 0
 
@@ -125,4 +126,12 @@ async def index_knowledge() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(index_knowledge())
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "path",
+        type=Path,
+        nargs="?",
+        default=DATA_FILE,
+    )
+    arguments = parser.parse_args()
+    asyncio.run(index_knowledge(arguments.path))
