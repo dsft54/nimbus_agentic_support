@@ -2,6 +2,7 @@ from nimbusdesk_support.models import (
     Base,
     KnowledgeDocument,
     MemoryRecord,
+    SupportRequest,
     TicketProposal,
     ServiceStatus,
     Ticket,
@@ -22,6 +23,8 @@ def test_domain_tables_registered() -> None:
         "memory_embeddings",
         "knowledge_documents",
         "knowledge_chunks",
+        "support_requests",
+        "messages",
     }
 
 
@@ -66,3 +69,11 @@ def test_only_one_current_document_version_is_allowed() -> None:
         for index in KnowledgeDocument.__table__.indexes
     }
     assert indexes["uq_knowledge_documents_current"].unique
+
+
+def test_request_idempotency_is_unique_per_user() -> None:
+    constraints = {
+        constraint.name
+        for constraint in SupportRequest.__table__.constraints
+    }
+    assert "uq_support_requests_user_idempotency" in constraints

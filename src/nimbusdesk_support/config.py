@@ -11,22 +11,22 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    auth_tokens: dict[str, str] = Field(default_factory=dict)
     database_url: str = (
         "postgresql+asyncpg://nimbusdesk:nimbusdesk_local_only"
         "@localhost:15432/nimbusdesk"
     )
-    database_connect_timeout_seconds: float = 2.0
-    database_health_timeout_seconds: float = 2.0
-    auth_tokens: dict[str, str] = Field(default_factory=dict)
-    domain_service_url: str = "http://localhost:8002"
-    domain_request_timeout_seconds: float = 10.0
-    enable_test_faults: bool = False
-    otel_enabled: bool = False
     otlp_endpoint: str = "http://localhost:4318"
     llm_base_url: str = "http://localhost:8001/v1"
+    domain_service_url: str = "http://localhost:8002"
+    database_connect_timeout_seconds: float = 2.0
+    database_health_timeout_seconds: float = 2.0
+    domain_request_timeout_seconds: float = 10.0
+    llm_timeout_seconds: float = 60.0
+    enable_test_faults: bool = False
+    otel_enabled: bool = False
     llm_model: str = "qwen2.5-7b-instruct"
     llm_api_key: str = "local-only"
-    llm_timeout_seconds: float = 60.0
     llm_temperature: float = 0.0
     llm_max_output_tokens: int = 512
 

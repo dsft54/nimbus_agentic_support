@@ -305,3 +305,91 @@ class KnowledgeChunk(Base):
         DateTime(timezone=True),
         server_default=func.now(),
     )
+
+
+class SupportRequest(Base):
+    __tablename__ = "support_requests"
+    __table_args__ = (
+        CheckConstraint(
+            "state IN "
+            "('running', 'completed', 'failed', 'cancelled', "
+            "'limit_exceeded')",
+            name="ck_support_requests_state",
+        ),
+        UniqueConstraint(
+            "user_id",
+            "idempotency_key",
+            name="uq_support_requests_user_idempotency",
+        ),
+        Index(
+            "ix_support_requests_conversation_state",
+            "conversation_id",
+            "state",
+        ),
+    )
+
+    request_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    conversation_id: Mapped[str] = mapped_column(
+        ForeignKey("conversations.conversation_id", ondelete="RESTRICT"),
+    )
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("identities.user_id", ondelete="RESTRICT"),
+    )
+    idempotency_key: Mapped[str] = mapped_column(String(128))
+    request_hash: Mapped[str] = mapped_column(String(64))
+    state: Mapped[str] = mapped_column(String(32), default="running")
+    attempt: Mapped[int] = mapped_column(Integer, default=1)
+    response_text: Mapped[str | None] = mapped_column(Text)
+    error_code: Mapped[str | None] = mapped_column(String(64))
+    config_version: Mapped[str] = mapped_column(
+        String(64),
+        default="baseline",
+    )
+    trace_id: Mapped[str | None] = mapped_column(String(32))
+    llm_calls: Mapped[int] = mapped_column(Integer, default=0)
+    tool_calls: Mapped[int] = mapped_column(Integer, default=0)
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    ttft_ms: Mapped[float | None] = mapped_column()
+    duration_ms: Mapped[float | None] = mapped_column()
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+    )
+
+
+class Message(Base):
+    __tablename__ = "messages"
+    __table_args__ = (
+        CheckConstraint(
+            "role IN ('user', 'assistant')",
+            name="ck_messages_role",
+        ),
+        UniqueConstraint(
+            "request_id",
+            "role",
+            name="uq_messages_request_role",
+        ),
+        Index(
+            "ix_messages_conversation_created",
+            "conversation_id",
+            "created_at",
+        ),
+    )
+
+    message_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    conversation_id: Mapped[str] = mapped_column(
+        ForeignKey("conversations.conversation_id", ondelete="RESTRICT"),
+    )
+    request_id: Mapped[str] = mapped_column(
+        ForeignKey("support_requests.request_id", ondelete="RESTRICT"),
+    )
+    role: Mapped[str] = mapped_column(String(16))
+    content: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
