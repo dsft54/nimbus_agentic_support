@@ -7,6 +7,11 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 
+KNOWLEDGE_INDEX_VERSION = (
+    "multilingual-e5-small-384/chunk-1200-overlap-150/v1"
+)
+
+
 class KnowledgeDocumentInput(BaseModel):
     document_id: str = Field(min_length=1, max_length=128)
     version: int = Field(ge=1)
