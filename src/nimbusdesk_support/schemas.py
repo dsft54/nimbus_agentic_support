@@ -20,3 +20,16 @@ class ServiceStatusResponse(BaseModel):
     status: str
     incident_id: str | None
     description: str
+
+
+class TicketResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    ticket_id: str
+    user_id: str
+    tenant_id: str
+    service_id: str
+    subject: str
+    description: str
+    priority: str
+    status: str

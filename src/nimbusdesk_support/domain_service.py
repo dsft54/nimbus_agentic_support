@@ -1,15 +1,22 @@
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Path
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nimbusdesk_support.auth import get_current_identity
 from nimbusdesk_support.database import get_session
 from nimbusdesk_support.health import router as health_router
-from nimbusdesk_support.models import Account, Identity, ServiceStatus
+from nimbusdesk_support.models import (
+    Account,
+    Identity,
+    ServiceStatus,
+    Ticket,
+)
 from nimbusdesk_support.schemas import (
     AccountResponse,
     ServiceStatusResponse,
+    TicketResponse,
 )
 
 app = FastAPI(title="NimbusDesk Domain Service", version="0.1.0")
@@ -60,3 +67,31 @@ async def read_service_status(
         )
 
     return service_status
+
+
+@app.get("/v1/tickets/{ticket_id}", response_model=TicketResponse)
+async def read_ticket(
+    identity: Annotated[Identity, Depends(get_current_identity)],
+    session: Annotated[AsyncSession, Depends(get_session)],
+    ticket_id: Annotated[
+        str,
+        Path(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"),
+    ],
+) -> Ticket:
+    if identity.role == "operator":
+        access_rule = Ticket.tenant_id == identity.tenant_id
+    else:
+        access_rule = Ticket.user_id == identity.user_id
+
+    statement = select(Ticket).where(
+        Ticket.ticket_id == ticket_id,
+        access_rule,
+    )
+    ticket = (
+        await session.execute(statement)
+    ).scalar_one_or_none()
+
+    if ticket is None:
+        raise HTTPException(status_code=404, detail="Ticket not found")
+
+    return ticket
