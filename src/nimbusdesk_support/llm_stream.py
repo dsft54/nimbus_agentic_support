@@ -59,10 +59,12 @@ async def stream_chat_completion(
                     )
                     if metrics is not None:
                         metrics["input_tokens"] = (
-                            chunk.usage.prompt_tokens
+                            metrics.get("input_tokens", 0)
+                            + chunk.usage.prompt_tokens
                         )
                         metrics["output_tokens"] = (
-                            chunk.usage.completion_tokens
+                            metrics.get("output_tokens", 0)
+                            + chunk.usage.completion_tokens
                         )
 
                 if not chunk.choices:

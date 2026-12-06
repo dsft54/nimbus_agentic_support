@@ -30,6 +30,7 @@ async def run_agent_steps(
     active_client = client or get_llm_client()
     working_messages = list(messages)
     repeated_calls: dict[str, int] = {}
+    completed_tools: set[str] = set()
 
     for step in range(1, max_steps + 1):
         started = time.perf_counter()
@@ -112,7 +113,33 @@ async def run_agent_steps(
                         "Repeated tool call limit exceeded"
                     )
 
-                result = await executor.execute(name, arguments)
+                if (
+                    name == "get_service_status"
+                    and "get_account" not in completed_tools
+                ):
+                    if metrics["tool_calls"] >= max_tool_calls:
+                        raise AgentLimitExceeded(
+                            "Tool call budget exceeded"
+                        )
+
+                    account_result = await executor.execute(
+                        "get_account",
+                        "{}",
+                    )
+                    metrics["tool_calls"] += 1
+                    completed_tools.add("get_account")
+
+                    result = {
+                        "account": account_result,
+                        "service_status": await executor.execute(
+                            name,
+                            arguments,
+                        ),
+                    }
+                else:
+                    result = await executor.execute(name, arguments)
+
+                completed_tools.add(name)
                 working_messages.append(
                     cast(
                         ChatCompletionMessageParam,

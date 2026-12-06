@@ -10,20 +10,23 @@ from nimbusdesk_support.agent_loop import (
 )
 
 
-def response_with_tool_call() -> SimpleNamespace:
+def response_with_tool_call(
+    name: str = "get_account",
+    arguments: str = "{}",
+) -> SimpleNamespace:
     tool_call = SimpleNamespace(
         id="call-1",
         type="function",
         function=SimpleNamespace(
-            name="get_account",
-            arguments="{}",
+            name=name,
+            arguments=arguments,
         ),
         model_dump=lambda: {
             "id": "call-1",
             "type": "function",
             "function": {
-                "name": "get_account",
-                "arguments": "{}",
+                "name": name,
+                "arguments": arguments,
             },
         },
     )
@@ -123,3 +126,45 @@ async def test_repeated_tool_calls_hit_limit() -> None:
             {},
             client=client,
         )
+
+
+@pytest.mark.asyncio
+async def test_service_status_automatically_includes_account() -> None:
+    client = make_client(
+        [
+            response_with_tool_call(
+                name="get_service_status",
+                arguments='{"service_id":"upload"}',
+            ),
+            response_without_tools(),
+        ]
+    )
+    executor = MagicMock()
+    executor.execute = AsyncMock(
+        side_effect=[
+            {"plan": "Team", "region": "eu"},
+            {
+                "service_id": "upload",
+                "region": "eu",
+                "status": "degraded",
+                "incident_id": "INC-17",
+            },
+        ]
+    )
+    metrics = {}
+
+    messages = await run_agent_steps(
+        [{"role": "user", "content": "Status?"}],
+        executor,
+        metrics,
+        client=client,
+    )
+
+    assert metrics["tool_calls"] == 2
+    assert executor.execute.await_args_list[0].args == (
+        "get_account",
+        "{}",
+    )
+    assert '"account"' in messages[-1]["content"]
+    assert '"service_status"' in messages[-1]["content"]
+    assert "INC-17" in messages[-1]["content"]

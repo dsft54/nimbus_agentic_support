@@ -52,7 +52,10 @@ def test_completed_request_is_replayed(
             response = client.post(
                 "/v1/conversations/C1/messages",
                 json={"text": "Hello"},
-                headers={"Idempotency-Key": "chat-1"},
+                headers={
+                    "Idempotency-Key": "chat-1",
+                    "Authorization": "Bearer test-token",
+                },
             )
     finally:
         app.dependency_overrides.clear()
