@@ -2,7 +2,7 @@
 
 COMPOSE := docker compose
 
-.PHONY: up migrate seed reindex-memory health test down clean
+.PHONY: up migrate seed index-knowledge reindex-memory health test down clean
 
 up:
 	$(COMPOSE) up -d --build --wait
@@ -13,6 +13,10 @@ migrate:
 
 seed:
 	$(COMPOSE) run --rm support python scripts/seed.py
+	$(COMPOSE) run --rm support python scripts/index_knowledge.py
+
+index-knowledge:
+	$(COMPOSE) run --rm support python scripts/index_knowledge.py
 
 reindex-memory:
 	$(COMPOSE) run --rm support python scripts/reindex_memory.py
