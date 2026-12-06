@@ -2,11 +2,20 @@
 
 COMPOSE := docker compose
 
-.PHONY: up migrate seed index-knowledge reindex-memory health test down clean
+.PHONY: up up-llm migrate seed index-knowledge reindex-memory health health-llm test down clean
 
 up:
 	$(COMPOSE) up -d --build --wait
 	$(COMPOSE) run --rm support alembic upgrade head
+
+up-llm:
+	$(COMPOSE) --profile local-llm up -d --build --wait
+	$(COMPOSE) run --rm support alembic upgrade head
+
+health-llm:
+	@curl --max-time 10 --fail --silent --show-error \
+	  --output /dev/null --write-out 'LLM HTTP %{http_code}\n' \
+	  http://127.0.0.1:8001/v1/models
 
 migrate:
 	$(COMPOSE) run --rm support alembic upgrade head
