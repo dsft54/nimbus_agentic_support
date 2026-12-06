@@ -1,5 +1,6 @@
 from nimbusdesk_support.models import (
     Base,
+    TicketProposal,
     ServiceStatus,
     Ticket,
     TicketCreationRequest,
@@ -13,6 +14,8 @@ def test_domain_tables_registered() -> None:
         "service_statuses",
         "tickets",
         "ticket_creation_requests",
+        "conversations",
+        "ticket_proposals",
     }
 
 
@@ -33,3 +36,11 @@ def test_ticket_creation_request_composite_key() -> None:
         "user_id",
         "idempotency_key",
     ]
+
+
+def test_ticket_proposal_revision_is_unique_per_conversation() -> None:
+    constraints = {
+        constraint.name
+        for constraint in TicketProposal.__table__.constraints
+    }
+    assert "uq_ticket_proposals_conversation_revision" in constraints

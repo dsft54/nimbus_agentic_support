@@ -8,6 +8,7 @@ from sqlalchemy import (
     Integer,
     String,
     Text,
+    UniqueConstraint,
     func,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -123,4 +124,62 @@ class TicketCreationRequest(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
+    )
+
+
+class Conversation(Base):
+    __tablename__ = "conversations"
+
+    conversation_id: Mapped[str] = mapped_column(
+        String(64),
+        primary_key=True,
+    )
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("identities.user_id", ondelete="RESTRICT"),
+        index=True,
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+
+
+class TicketProposal(Base):
+    __tablename__ = "ticket_proposals"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('draft', 'superseded', 'confirmed')",
+            name="ck_ticket_proposals_status",
+        ),
+        UniqueConstraint(
+            "conversation_id",
+            "revision",
+            name="uq_ticket_proposals_conversation_revision",
+        ),
+        Index("ix_ticket_proposals_user", "user_id"),
+    )
+
+    proposal_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    conversation_id: Mapped[str] = mapped_column(
+        ForeignKey("conversations.conversation_id", ondelete="RESTRICT"),
+    )
+    user_id: Mapped[str] = mapped_column(
+        ForeignKey("identities.user_id", ondelete="RESTRICT"),
+    )
+    revision: Mapped[int] = mapped_column(Integer)
+    service_id: Mapped[str] = mapped_column(String(64))
+    subject: Mapped[str] = mapped_column(String(256))
+    description: Mapped[str] = mapped_column(Text)
+    priority: Mapped[str] = mapped_column(String(2))
+    content_hash: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(16), default="draft")
+    ticket_id: Mapped[str | None] = mapped_column(
+        ForeignKey("tickets.ticket_id", ondelete="RESTRICT"),
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
+    confirmed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
     )
