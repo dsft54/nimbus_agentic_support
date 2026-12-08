@@ -7,6 +7,8 @@ from opentelemetry import trace
 
 from nimbusdesk_support.config import get_settings
 from nimbusdesk_support.llm_client import get_llm_client
+from nimbusdesk_support.llm_retry import with_llm_retries
+
 
 tracer = trace.get_tracer(__name__)
 
@@ -36,13 +38,15 @@ async def stream_chat_completion(
         )
 
         try:
-            stream = await active_client.chat.completions.create(
-                model=settings.llm_model,
-                messages=messages,
-                temperature=settings.llm_temperature,
-                max_tokens=settings.llm_max_output_tokens,
-                stream=True,
-                stream_options={"include_usage": True},
+            stream = await with_llm_retries(
+                lambda: active_client.chat.completions.create(
+                    model=settings.llm_model,
+                    messages=messages,
+                    temperature=settings.llm_temperature,
+                    max_tokens=settings.llm_max_output_tokens,
+                    stream=True,
+                    stream_options={"include_usage": True},
+                )
             )
 
             async for chunk in stream:

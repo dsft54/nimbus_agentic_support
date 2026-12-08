@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     llm_api_key: str = "local-only"
     llm_temperature: float = 0.0
     llm_max_output_tokens: int = 512
+    llm_max_retries: int = 2
+    llm_retry_base_seconds: float = 0.1
+    llm_retry_max_seconds: float = 1.0
 
 
 @lru_cache

@@ -10,6 +10,7 @@ from nimbusdesk_support.agent_tools import TOOL_SCHEMAS
 from nimbusdesk_support.config import get_settings
 from nimbusdesk_support.llm_client import get_llm_client
 from nimbusdesk_support.tool_executor import ToolExecutor
+from nimbusdesk_support.llm_retry import with_llm_retries
 
 tracer = trace.get_tracer(__name__)
 
@@ -51,13 +52,15 @@ async def run_agent_steps(
                 if force_prepare and step == 1
                 else "auto"
             )
-            response = await active_client.chat.completions.create(
-                model=settings.llm_model,
-                messages=working_messages,
-                tools=TOOL_SCHEMAS,
-                tool_choice=tool_choice,
-                temperature=settings.llm_temperature,
-                max_tokens=settings.llm_max_output_tokens,
+            response = await with_llm_retries(
+                lambda: active_client.chat.completions.create(
+                    model=settings.llm_model,
+                    messages=working_messages,
+                    tools=TOOL_SCHEMAS,
+                    tool_choice=tool_choice,
+                    temperature=settings.llm_temperature,
+                    max_tokens=settings.llm_max_output_tokens,
+                )
             )
 
             if response.usage is not None:
