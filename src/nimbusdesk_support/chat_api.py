@@ -35,6 +35,7 @@ from nimbusdesk_support.models import (
     Identity,
     Message,
     SupportRequest,
+    TicketProposal,
 )
 from nimbusdesk_support.agent_loop import (
     AgentLimitExceeded,
@@ -81,6 +82,29 @@ async def load_history(
     return list(reversed(messages))
 
 
+def is_ticket_edit_request(text: str, has_draft: bool) -> bool:
+    normalized = text.lower()
+    edit_words = (
+        "измени",
+        "изменить",
+        "поменяй",
+        "скорректируй",
+        "отредактируй",
+    )
+    target_words = (
+        "обращени",
+        "текст",
+        "предложени",
+        "проект",
+        "черновик",
+    )
+    return (
+        has_draft
+        and any(word in normalized for word in edit_words)
+        and any(word in normalized for word in target_words)
+    )
+
+
 def build_chat_messages(
     text: str,
     history: list[Message],
@@ -118,6 +142,8 @@ def build_chat_messages(
 - не вызывай инструменты, если вопрос касается только статической документации;
 - при ответе по документам указывай document_id и версию;
 - при такой просьбе сразу вызови prepare_ticket, а не задавай уточняющие вопросы;
+- если пользователь просит изменить проект обращения, повторно вызови prepare_ticket с полным обновлённым содержимым;
+- при редактированиизя просто описывать изменения текстом или сохранять прежнюю revision;
 - для медленной или неработающей загрузки используй service_id=upload и priority=P2;
 - сформируй subject и description из сообщения пользователя самостоятельно;- после prepare_ticket покажи proposal_id и revision и напомни про отдельное подтверждение;
 - никогда не сообщай, что обращение создано, до результата отдельного подтверждения;
@@ -285,7 +311,22 @@ async def stream_prepared_request(
                     text,
                     3,
                 )
+                latest_draft = (
+                    await session.execute(
+                        select(TicketProposal)
+                        .where(
+                            TicketProposal.conversation_id
+                            == request.conversation_id,
+                            TicketProposal.status == "draft",
+                        )
+                        .limit(1)
+                    )
+                ).scalar_one_or_none()
 
+            force_prepare = is_ticket_edit_request(
+                text,
+                latest_draft is not None,
+            )
             messages = build_chat_messages(
                 text,
                 history,
@@ -296,6 +337,7 @@ async def stream_prepared_request(
                 messages,
                 executor,
                 metrics,
+                force_prepare=force_prepare,
             )
             metrics["llm_calls"] += 1
             yield sse_event(

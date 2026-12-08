@@ -25,6 +25,7 @@ async def run_agent_steps(
     client: AsyncOpenAI | None = None,
     max_steps: int = 3,
     max_tool_calls: int = 6,
+    force_prepare: bool = False,
 ) -> list[ChatCompletionMessageParam]:
     settings = get_settings()
     active_client = client or get_llm_client()
@@ -42,11 +43,19 @@ async def run_agent_steps(
                     "nimbusdesk.llm.ttft_observable": False,
                 }
             )
+            tool_choice = (
+                {
+                    "type": "function",
+                    "function": {"name": "prepare_ticket"},
+                }
+                if force_prepare and step == 1
+                else "auto"
+            )
             response = await active_client.chat.completions.create(
                 model=settings.llm_model,
                 messages=working_messages,
                 tools=TOOL_SCHEMAS,
-                tool_choice="auto",
+                tool_choice=tool_choice,
                 temperature=settings.llm_temperature,
                 max_tokens=settings.llm_max_output_tokens,
             )

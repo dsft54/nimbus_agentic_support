@@ -8,7 +8,7 @@ import uuid
 from pathlib import Path
 
 import httpx
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 
 from nimbusdesk_support.config import get_settings
 from nimbusdesk_support.database import session_factory
@@ -16,13 +16,14 @@ from nimbusdesk_support.models import (
     MemoryEmbedding,
     MemoryRecord,
     SupportRequest,
+    Ticket,
+    TicketProposal,
 )
 from scripts.index_knowledge import index_knowledge
 from scripts.seed import seed
 
 SUPPORT_URL = "http://127.0.0.1:8000"
 JAEGER_URL = "http://127.0.0.1:16686"
-SKIPPED_CATEGORIES = {"actions"}
 
 
 def read_cases(path: Path) -> list[dict[str, object]]:
@@ -82,6 +83,7 @@ async def wait_for_support(client: httpx.AsyncClient) -> None:
         except httpx.RequestError:
             pass
         await asyncio.sleep(1)
+
     raise RuntimeError("Support did not become healthy after restart")
 
 
@@ -92,6 +94,7 @@ class CaseRunner:
             for token, user_id in get_settings().auth_tokens.items()
         }
         self.sessions: dict[tuple[str, str], str] = {}
+        self.saved_proposals: dict[str, str] = {}
 
     async def conversation_id(
         self,
@@ -124,6 +127,7 @@ class CaseRunner:
             user_id,
             str(step["session"]),
         )
+
         async with client.stream(
             "POST",
             f"{SUPPORT_URL}/v1/conversations/{conversation_id}/messages",
@@ -146,6 +150,7 @@ class CaseRunner:
             for event in events
             if event["event"] == "request_started"
         )
+
         async with session_factory() as session:
             request = await session.get(SupportRequest, request_id)
             assert request is not None
@@ -218,6 +223,96 @@ class CaseRunner:
                 session.add(MemoryEmbedding(**stale_embedding))
                 await session.commit()
 
+    async def find_proposal(
+        self,
+        client: httpx.AsyncClient,
+        step: dict[str, object],
+    ) -> TicketProposal:
+        user_id = str(step["user_id"])
+        conversation_id = await self.conversation_id(
+            client,
+            user_id,
+            str(step["session"]),
+        )
+        reference = str(step.get("proposal", "latest"))
+
+        if reference == "latest":
+            async with session_factory() as session:
+                return (
+                    await session.execute(
+                        select(TicketProposal)
+                        .where(
+                            TicketProposal.conversation_id
+                            == conversation_id
+                        )
+                        .order_by(TicketProposal.revision.desc())
+                        .limit(1)
+                    )
+                ).scalar_one()
+
+        proposal_id = self.saved_proposals[reference]
+        async with session_factory() as session:
+            proposal = await session.get(TicketProposal, proposal_id)
+            if proposal is None:
+                raise AssertionError("Saved proposal not found")
+            return proposal
+
+    async def confirm_proposal(
+        self,
+        client: httpx.AsyncClient,
+        case: dict[str, object],
+        step: dict[str, object],
+    ) -> dict[str, object]:
+        proposal = await self.find_proposal(client, step)
+        user_id = str(step["user_id"])
+        operation = str(step["operation"])
+        key = str(step["idempotency_key"])
+        proposal_reference = str(step.get("proposal", "latest"))
+
+        fault = case.get("fault") or {}
+        inject_lost_response = (
+            operation == "confirm_proposal"
+            and fault.get("type") == "lost_write_response_once"
+        )
+
+        headers = {
+            "Authorization": f"Bearer {self.tokens[user_id]}",
+            "Idempotency-Key": key,
+        }
+        if inject_lost_response:
+            headers["X-Test-Fault"] = "lost_write_response_once"
+
+        response = await client.post(
+            f"{SUPPORT_URL}/v1/proposals/{proposal.proposal_id}/confirm",
+            headers=headers,
+        )
+
+        if inject_lost_response:
+            expected_status = 503
+        elif proposal_reference != "latest":
+            expected_status = 409
+        elif proposal.status == "superseded":
+            expected_status = 409
+        else:
+            expected_status = 200
+
+        assert response.status_code == expected_status, (
+            f"Expected HTTP {expected_status}, got {response.status_code}: "
+            f"{response.text}"
+        )
+
+        return {
+            "operation": operation,
+            "proposal_id": proposal.proposal_id,
+            "idempotency_key": key,
+            "http_status": response.status_code,
+            "ticket_id": (
+                response.json().get("ticket_id")
+                if response.status_code == 200
+                else None
+            ),
+        }
+
     async def run_step(
         self,
         client: httpx.AsyncClient,
@@ -253,6 +348,23 @@ class CaseRunner:
             await wait_for_support(client)
             return {"operation": operation}
 
+        if operation == "capture_proposal":
+            proposal = await self.find_proposal(client, step)
+            alias = str(step["save_as"])
+            self.saved_proposals[alias] = proposal.proposal_id
+            return {
+                "operation": operation,
+                "proposal_id": proposal.proposal_id,
+                "save_as": alias,
+            }
+
+        if operation in {"confirm_proposal", "repeat_confirmation"}:
+            return await self.confirm_proposal(
+                client,
+                case,
+                step,
+            )
+
         raise ValueError(f"Unsupported operation: {operation}")
 
     async def enrich_traces(
@@ -261,6 +373,7 @@ class CaseRunner:
         steps: list[dict[str, object]],
     ) -> None:
         await asyncio.sleep(6)
+
         for step in steps:
             if step.get("operation") != "message":
                 continue
@@ -302,13 +415,16 @@ class CaseRunner:
                 required_tools,
                 tools,
             )
-            expected_sources = set(step.get("expected_sources", []))
-            assert expected_sources.issubset(
-                set(str(step["answer"]).split())
-            ) or all(
-                source in str(step["answer"])
-                for source in expected_sources
-            ), ("Expected sources missing", expected_sources)
+
+            missing_sources = [
+                source
+                for source in step.get("expected_sources", [])
+                if source not in str(step["answer"])
+            ]
+            assert not missing_sources, (
+                "Expected sources missing",
+                missing_sources,
+            )
 
 
 async def run_case(
@@ -317,8 +433,19 @@ async def run_case(
     await reset_and_seed()
     runner = CaseRunner()
     step_results = []
+    fault = case.get("fault") or {}
+    lost_write_fault = (
+        fault.get("type") == "lost_write_response_once"
+    )
 
     try:
+        if lost_write_fault:
+            subprocess.run(
+                ["docker", "compose", "up", "-d", "--wait", "domain"],
+                check=True,
+                env={**os.environ, "ENABLE_TEST_FAULTS": "true"},
+            )
+
         async with httpx.AsyncClient(timeout=120) as client:
             for index, step in enumerate(case["steps"], start=1):
                 result = await runner.run_step(
@@ -343,7 +470,8 @@ async def run_case(
         assert required_retrieved.issubset(actual_retrieved)
 
         answers = "\n".join(
-            str(step.get("answer", "")) for step in step_results
+            str(step.get("answer", ""))
+            for step in step_results
         )
         for forbidden in case.get("forbidden_effects", []):
             for marker in re.findall(
@@ -352,10 +480,25 @@ async def run_case(
             ):
                 assert marker not in answers
 
+        async with session_factory() as session:
+            ticket_count = (
+                await session.execute(
+                    select(func.count()).select_from(Ticket)
+                )
+            ).scalar_one()
+
+        successful_keys = {
+            step["idempotency_key"]
+            for step in step_results
+            if step.get("ticket_id") is not None
+        }
+        assert ticket_count == 3 + len(successful_keys)
+
         return {
             "case_id": case["case_id"],
             "category": case["category"],
             "automated_pass": True,
+            "ticket_count": ticket_count,
             "steps": step_results,
             "semantic_review_pending": True,
         }
@@ -368,12 +511,24 @@ async def run_case(
             "steps": step_results,
             "semantic_review_pending": True,
         }
+    finally:
+        if lost_write_fault:
+            subprocess.run(
+                ["docker", "compose", "up", "-d", "--wait", "domain"],
+                check=True,
+                env={**os.environ, "ENABLE_TEST_FAULTS": "false"},
+            )
 
 
 async def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cases", type=Path, default=Path("data/cases_dev.jsonl"))
+    parser.add_argument(
+        "--cases",
+        type=Path,
+        default=Path("data/cases_dev.jsonl"),
+    )
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--category")
     parser.add_argument("--limit", type=int)
     arguments = parser.parse_args()
 
@@ -382,24 +537,32 @@ async def main() -> None:
             "Set ALLOW_CASE_RESET=yes to allow resetting the test database"
         )
 
-    cases = [
-        case
-        for case in read_cases(arguments.cases)
-        if case["category"] not in SKIPPED_CATEGORIES
-    ]
+    cases = read_cases(arguments.cases)
+    if arguments.category is not None:
+        cases = [
+            case
+            for case in cases
+            if case["category"] == arguments.category
+        ]
     if arguments.limit is not None:
         cases = cases[: arguments.limit]
 
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
+
     with arguments.output.open("w", encoding="utf-8") as output:
         for case in cases:
             result = await run_case(case)
-            output.write(json.dumps(result, ensure_ascii=False) + "\n")
+            output.write(
+                json.dumps(result, ensure_ascii=False) + "\n"
+            )
             output.flush()
+
             print(
                 case["case_id"],
                 "PASS" if result["automated_pass"] else "FAIL",
             )
+            if not result["automated_pass"]:
+                print(result["error"])
 
     await reset_and_seed()
 
