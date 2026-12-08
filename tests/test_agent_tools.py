@@ -10,6 +10,7 @@ def test_tool_schemas_do_not_accept_trusted_identity_fields() -> None:
         "get_account",
         "get_service_status",
         "get_ticket",
+        "prepare_ticket"
     }
 
     for tool in TOOL_SCHEMAS:

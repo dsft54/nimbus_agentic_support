@@ -93,3 +93,40 @@ async def test_forbidden_ticket_does_not_expose_content() -> None:
         "error": "domain_request_failed",
         "status_code": 404,
     }
+
+
+@pytest.mark.asyncio
+async def test_prepare_ticket_uses_injected_handler() -> None:
+    from unittest.mock import AsyncMock
+
+    from nimbusdesk_support.ticket_schemas import TicketCreateRequest
+
+    handler = AsyncMock(
+        return_value={
+            "proposal_id": "P1",
+            "revision": 1,
+            "status": "draft",
+        }
+    )
+
+    async with httpx.AsyncClient(
+        base_url="http://domain.test",
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(500)
+        ),
+    ) as client:
+        executor = ToolExecutor(
+            client,
+            "test-token",
+            proposal_handler=handler,
+        )
+        result = await executor.execute(
+            "prepare_ticket",
+            (
+                '{"service_id":"upload","subject":"Slow upload",'
+                '"description":"Need help","priority":"P2"}'
+            ),
+        )
+
+    assert result["proposal_id"] == "P1"
+    assert isinstance(handler.await_args.args[0], TicketCreateRequest)

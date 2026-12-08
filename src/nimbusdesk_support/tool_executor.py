@@ -4,24 +4,33 @@ import time
 import httpx
 from opentelemetry import trace
 from pydantic import ValidationError
+from collections.abc import Awaitable, Callable
 
 from nimbusdesk_support.agent_tools import (
     EmptyToolArguments,
     ServiceStatusArguments,
     TicketArguments,
 )
+from nimbusdesk_support.ticket_schemas import TicketCreateRequest
+
 
 tracer = trace.get_tracer(__name__)
 
+ProposalHandler = Callable[
+    [TicketCreateRequest],
+    Awaitable[dict[str, object]],
+]
 
 class ToolExecutor:
     def __init__(
         self,
         client: httpx.AsyncClient,
         bearer_token: str,
+        proposal_handler: ProposalHandler | None = None,
     ) -> None:
         self.client = client
         self.headers = {"Authorization": f"Bearer {bearer_token}"}
+        self.proposal_handler = proposal_handler
 
     async def execute(
         self,
@@ -40,6 +49,7 @@ class ToolExecutor:
                 "get_account",
                 "get_service_status",
                 "get_ticket",
+                "prepare_ticket",
             }:
                 return self.finish_span(
                     span,
@@ -51,7 +61,24 @@ class ToolExecutor:
                 arguments = json.loads(raw_arguments)
                 if not isinstance(arguments, dict):
                     raise TypeError("Tool arguments must be an object")
-
+                if name == "prepare_ticket":
+                    proposal_request = TicketCreateRequest.model_validate(
+                        arguments
+                    )
+                    if self.proposal_handler is None:
+                        return self.finish_span(
+                            span,
+                            started,
+                            {"error": "proposal_preparation_unavailable"},
+                        )
+                    proposal_result = await self.proposal_handler(
+                        proposal_request
+                    )
+                    return self.finish_span(
+                        span,
+                        started,
+                        proposal_result,
+                    )
                 if name == "get_account":
                     EmptyToolArguments.model_validate(arguments)
                     response = await self.client.get(
