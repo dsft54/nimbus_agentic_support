@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     llm_max_retries: int = 2
     llm_retry_base_seconds: float = 0.1
     llm_retry_max_seconds: float = 1.0
+    chat_request_timeout_seconds: float = 180.0
 
 
 @lru_cache

@@ -46,6 +46,7 @@ from nimbusdesk_support.clients import get_domain_client
 from nimbusdesk_support.tool_executor import ToolExecutor
 from nimbusdesk_support.support_api import create_ticket_proposal
 from nimbusdesk_support.ticket_schemas import TicketCreateRequest
+from nimbusdesk_support.config import get_settings
 
 
 router = APIRouter()
@@ -242,7 +243,7 @@ async def finalize_request(
         await session.commit()
 
 
-async def stream_prepared_request(
+async def _stream_prepared_request(
     prepared: PreparedRequest,
     identity: Identity,
     text: str,
@@ -452,6 +453,55 @@ async def stream_prepared_request(
                     trace_id,
                 )
 
+async def mark_request_timeout(
+    request_id: str,
+    duration_ms: float,
+) -> None:
+    async with session_factory() as session:
+        request = await session.get(SupportRequest, request_id)
+        if request is None or request.state == "completed":
+            return
+
+        request.state = "limit_exceeded"
+        request.error_code = "request_timeout"
+        request.duration_ms = duration_ms
+        request.completed_at = datetime.now(UTC)
+        await session.commit()
+
+
+async def stream_prepared_request(
+    prepared: PreparedRequest,
+    identity: Identity,
+    text: str,
+    executor: ToolExecutor,
+) -> AsyncIterator[str]:
+    started = time.perf_counter()
+    request = prepared.record
+
+    try:
+        async with asyncio.timeout(
+            get_settings().chat_request_timeout_seconds
+        ):
+            async for event in _stream_prepared_request(
+                prepared,
+                identity,
+                text,
+                executor,
+            ):
+                yield event
+    except TimeoutError:
+        await mark_request_timeout(
+            request.request_id,
+            (time.perf_counter() - started) * 1000,
+        )
+        yield sse_event(
+            "error",
+            {
+                "request_id": request.request_id,
+                "state": "limit_exceeded",
+                "code": "request_timeout",
+            },
+        )
 
 @router.post("/v1/conversations/{conversation_id}/messages")
 async def send_message(
