@@ -3,6 +3,9 @@ import json
 import time
 import uuid
 from collections.abc import AsyncIterator
+from contextlib import contextmanager
+
+import anyio
 from datetime import UTC, datetime
 from typing import Annotated, cast
 import httpx
@@ -11,6 +14,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import StreamingResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from openai.types.chat import ChatCompletionMessageParam
+from starlette.requests import Request
 from opentelemetry import trace
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -54,12 +58,20 @@ tracer = trace.get_tracer(__name__)
 CONTEXT_CHAR_BUDGET = 14_000
 
 
+@contextmanager
+def manual_chat_span():
+    span = tracer.start_span("chat.request")
+    try:
+        yield span
+    finally:
+        span.end()
+
+
 def sse_event(event: str, data: dict[str, object]) -> str:
     return (
         f"event: {event}\n"
         f"data: {json.dumps(data, ensure_ascii=False)}\n\n"
     )
-
 
 async def load_history(
     session: AsyncSession,
@@ -243,11 +255,17 @@ async def finalize_request(
         await session.commit()
 
 
+async def shielded_finalize_request(*args) -> None:
+    with anyio.CancelScope(shield=True):
+        await finalize_request(*args)
+
+
 async def _stream_prepared_request(
     prepared: PreparedRequest,
     identity: Identity,
     text: str,
     executor: ToolExecutor,
+    http_request: Request | None = None,
 ) -> AsyncIterator[str]:
     request = prepared.record
 
@@ -279,7 +297,7 @@ async def _stream_prepared_request(
     ttft_ms = None
     finalized = False
 
-    with tracer.start_as_current_span("chat.request") as span:
+    with manual_chat_span() as span:
         trace_id = f"{span.get_span_context().trace_id:032x}"
         span.set_attribute("nimbusdesk.request_id", request.request_id)
         span.set_attribute("nimbusdesk.attempt", request.attempt)
@@ -383,7 +401,7 @@ async def _stream_prepared_request(
                 },
             )
         except asyncio.CancelledError:
-            await finalize_request(
+            await shielded_finalize_request(
                 request.request_id,
                 request.conversation_id,
                 "cancelled",
@@ -441,7 +459,7 @@ async def _stream_prepared_request(
             )
         finally:
             if not finalized:
-                await finalize_request(
+                await shielded_finalize_request(
                     request.request_id,
                     request.conversation_id,
                     "cancelled",
@@ -474,21 +492,64 @@ async def stream_prepared_request(
     identity: Identity,
     text: str,
     executor: ToolExecutor,
+    http_request: Request | None = None,
 ) -> AsyncIterator[str]:
     started = time.perf_counter()
     request = prepared.record
+    inner = _stream_prepared_request(
+        prepared,
+        identity,
+        text,
+        executor,
+        http_request=http_request,
+    )
+    event_task = None
+    disconnect_task = None
+
+    if http_request is not None:
+        disconnect_task = asyncio.create_task(
+            http_request.receive()
+        )
 
     try:
         async with asyncio.timeout(
             get_settings().chat_request_timeout_seconds
         ):
-            async for event in _stream_prepared_request(
-                prepared,
-                identity,
-                text,
-                executor,
-            ):
+            while True:
+                event_task = asyncio.create_task(anext(inner))
+                waiting = {event_task}
+                if disconnect_task is not None:
+                    waiting.add(disconnect_task)
+
+                done, _ = await asyncio.wait(
+                    waiting,
+                    return_when=asyncio.FIRST_COMPLETED,
+                )
+
+                if (
+                    disconnect_task is not None
+                    and disconnect_task in done
+                ):
+                    message = disconnect_task.result()
+                    if message["type"] == "http.disconnect":
+                        event_task.cancel()
+                        await asyncio.gather(
+                            event_task,
+                            return_exceptions=True,
+                        )
+                        return
+
+                    disconnect_task = asyncio.create_task(
+                        http_request.receive()
+                    )
+
+                try:
+                    event = event_task.result()
+                except StopAsyncIteration:
+                    break
+
                 yield event
+
     except TimeoutError:
         await mark_request_timeout(
             request.request_id,
@@ -502,10 +563,27 @@ async def stream_prepared_request(
                 "code": "request_timeout",
             },
         )
+    finally:
+        with anyio.CancelScope(shield=True):
+            if event_task is not None and not event_task.done():
+                event_task.cancel()
+                await asyncio.gather(
+                    event_task,
+                    return_exceptions=True,
+                )
+            if disconnect_task is not None:
+                disconnect_task.cancel()
+                await asyncio.gather(
+                    disconnect_task,
+                    return_exceptions=True,
+                )
+            await inner.aclose()
+
 
 @router.post("/v1/conversations/{conversation_id}/messages")
 async def send_message(
     conversation_id: str,
+    http_request: Request,
     identity: Annotated[Identity, Depends(get_current_identity)],
     session: Annotated[AsyncSession, Depends(get_session)],
     credentials: Annotated[
@@ -572,6 +650,7 @@ async def send_message(
             identity,
             payload.text,
             executor,
+            http_request=http_request,
         ),
         media_type="text/event-stream",
         headers={

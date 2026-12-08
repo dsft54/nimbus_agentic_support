@@ -1,5 +1,6 @@
 import time
 from collections.abc import AsyncIterator
+from contextlib import contextmanager
 
 from openai import AsyncOpenAI
 from openai.types.chat import ChatCompletionMessageParam
@@ -13,6 +14,15 @@ from nimbusdesk_support.llm_retry import with_llm_retries
 tracer = trace.get_tracer(__name__)
 
 
+@contextmanager
+def manual_llm_span():
+    span = tracer.start_span("llm.chat")
+    try:
+        yield span
+    finally:
+        span.end()
+
+
 async def stream_chat_completion(
     messages: list[ChatCompletionMessageParam],
     prompt_version: str = "support-v1",
@@ -22,7 +32,7 @@ async def stream_chat_completion(
     settings = get_settings()
     active_client = client or get_llm_client()
 
-    with tracer.start_as_current_span("llm.chat") as span:
+    with manual_llm_span() as span:
         started = time.perf_counter()
         content_chunks = 0
         completed = False
