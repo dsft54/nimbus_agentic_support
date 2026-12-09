@@ -56,10 +56,10 @@ test:
 	uv run pytest -q
 
 down:
-	$(COMPOSE) down --remove-orphans
+	$(COMPOSE) --profile local-llm down --remove-orphans
 
 clean:
-	$(COMPOSE) down --volumes --remove-orphans
+	$(COMPOSE) --profile local-llm down --volumes --remove-orphans
 
 eval:
 	$(MAKE) up-llm CONFIG=$(CONFIG)
