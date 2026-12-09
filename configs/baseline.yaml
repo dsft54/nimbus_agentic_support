@@ -1,0 +1,7 @@
+name: baseline
+prompt_version: support-v1
+knowledge_ranking: vector
+knowledge_limit: 4
+memory_limit: 3
+agent_max_steps: 3
+max_tool_calls: 6

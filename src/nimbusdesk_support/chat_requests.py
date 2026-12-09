@@ -6,6 +6,8 @@ from datetime import UTC, datetime
 
 from fastapi import HTTPException
 from sqlalchemy import select
+
+from nimbusdesk_support.experiment import get_experiment_config
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nimbusdesk_support.models import (
@@ -149,7 +151,7 @@ async def prepare_request(
         state="running",
         attempt=1,
         response_text=None,
-        config_version="baseline",
+        config_version=get_experiment_config().name,
     )
     user_message = Message(
         message_id=f"U{uuid.uuid4().hex}",

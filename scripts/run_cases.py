@@ -160,6 +160,7 @@ class CaseRunner:
             "request_id": request_id,
             "trace_id": request.trace_id,
             "state": request.state,
+            "config_version": request.config_version,
             "answer": answer,
             "required_tools": step.get("required_tools", []),
             "expected_sources": step.get("expected_sources", []),

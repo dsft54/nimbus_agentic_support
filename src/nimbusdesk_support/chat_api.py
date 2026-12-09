@@ -26,6 +26,7 @@ from nimbusdesk_support.chat_requests import (
 )
 from nimbusdesk_support.chat_schemas import MessageCreateRequest
 from nimbusdesk_support.database import get_session, session_factory
+from nimbusdesk_support.experiment import get_experiment_config
 from nimbusdesk_support.knowledge_search import (
     KnowledgeMatch,
     search_knowledge,
@@ -318,17 +319,18 @@ async def _stream_prepared_request(
                     request.conversation_id,
                     request.request_id,
                 )
+                config = get_experiment_config()
                 knowledge = await search_knowledge(
                     session,
                     identity,
                     text,
-                    4,
+                    config.knowledge_limit,
                 )
                 memory = await search_memory_records(
                     session,
                     identity.user_id,
                     text,
-                    3,
+                    config.memory_limit,
                 )
                 latest_draft = (
                     await session.execute(
@@ -369,6 +371,7 @@ async def _stream_prepared_request(
 
             async for fragment in stream_chat_completion(
                 messages,
+                prompt_version=config.prompt_version,
                 metrics=metrics,
             ):
                 if ttft_ms is None:
