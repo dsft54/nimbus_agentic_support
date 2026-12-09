@@ -2,8 +2,9 @@
 
 COMPOSE := docker compose
 ATTEMPT ?= 1
+CONCURRENCY ?= 4
 
-.PHONY: up up-llm migrate seed index-knowledge reindex-memory health health-llm test down clean eval
+.PHONY: up up-llm migrate seed index-knowledge reindex-memoryllm test down clean eval load
 
 up:
 	$(COMPOSE) up -d --build --wait
@@ -65,3 +66,11 @@ eval:
 	ALLOW_CASE_RESET=yes uv run python -m scripts.run_cases \
 		--cases data/cases_eval.jsonl \
 		--output artifacts/eval-$(CONFIG)-attempt$(ATTEMPT).jsonl
+
+load:
+	$(MAKE) up-llm CONFIG=$(CONFIG)
+	uv run python -m scripts.load_test \
+		--concurrency $(CONCURRENCY) \
+		--count 30 \
+		--warmup 3 \
+		--output-prefix artifacts/load-$(CONFIG)-c$(CONCURRENCY)

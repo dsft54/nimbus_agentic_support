@@ -1,0 +1,16 @@
+{
+  "concurrency": 1,
+  "count": 30,
+  "warmup": 3,
+  "success": 30,
+  "errors": 0,
+  "wall_seconds": 169.62566072000482,
+  "throughput_rps": 0.17686003327951635,
+  "ttft_p50_ms": 4911.414564001461,
+  "ttft_p95_ms": 11676.663592352266,
+  "duration_p50_ms": 4911.424982503377,
+  "duration_p95_ms": 11676.67857664746,
+  "input_tokens": 100862,
+  "output_tokens": 6914,
+  "p95_note": "30 requests is a small sample; p95 is approximate"
+}
