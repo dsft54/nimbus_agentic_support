@@ -1,8 +1,9 @@
 .DEFAULT_GOAL := up
 
 COMPOSE := docker compose
+ATTEMPT ?= 1
 
-.PHONY: up up-llm migrate seed index-knowledge reindex-memory health health-llm test down clean
+.PHONY: up up-llm migrate seed index-knowledge reindex-memory health health-llm test down clean eval
 
 up:
 	$(COMPOSE) up -d --build --wait
@@ -58,3 +59,9 @@ down:
 
 clean:
 	$(COMPOSE) down --volumes --remove-orphans
+
+eval:
+	$(MAKE) up-llm CONFIG=$(CONFIG)
+	ALLOW_CASE_RESET=yes uv run python -m scripts.run_cases \
+		--cases data/cases_eval.jsonl \
+		--output artifacts/eval-$(CONFIG)-attempt$(ATTEMPT).jsonl
