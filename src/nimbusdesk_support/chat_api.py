@@ -325,6 +325,7 @@ async def _stream_prepared_request(
                     identity,
                     text,
                     config.knowledge_limit,
+                    ranking=config.knowledge_ranking,
                 )
                 memory = await search_memory_records(
                     session,

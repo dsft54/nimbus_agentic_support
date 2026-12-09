@@ -47,3 +47,41 @@ async def test_search_applies_current_and_access_filters(
     assert "knowledge_documents.tenant_id" in conditions
     if role == "operator":
         assert "'operator'" in conditions
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("ranking", "expect_full_text"),
+    [("vector", False), ("hybrid", True)],
+)
+async def test_ranking_mode_changes_ordering(
+    ranking: str,
+    expect_full_text: bool,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        knowledge_search,
+        "embed_query",
+        lambda text: [1.0] + [0.0] * 383,
+    )
+    session = AsyncMock(spec=AsyncSession)
+    result = MagicMock()
+    result.all.return_value = []
+    session.execute.return_value = result
+    identity = Identity(
+        user_id="alice",
+        tenant_id="aurora",
+        role="user",
+    )
+
+    await knowledge_search.search_knowledge(
+        session,
+        identity,
+        "NOTE-731",
+        4,
+        ranking=ranking,
+    )
+
+    statement = session.execute.await_args.args[0]
+    ordering = str(statement)
+    assert ("ts_rank_cd" in ordering) is expect_full_text

@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from opentelemetry import trace
 from sqlalchemy import and_, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from typing import Literal
+from sqlalchemy import func
 
 from nimbusdesk_support.embeddings import embed_query
 from nimbusdesk_support.knowledge import KNOWLEDGE_INDEX_VERSION
@@ -29,6 +31,7 @@ async def search_knowledge(
     identity: Identity,
     query: str,
     limit: int,
+    ranking: Literal["vector", "hybrid"] = "vector",
 ) -> list[KnowledgeMatch]:
     with tracer.start_as_current_span("knowledge.search") as span:
         span.set_attributes(
@@ -37,6 +40,7 @@ async def search_knowledge(
                 "nimbusdesk.role": identity.role,
                 "nimbusdesk.query": query,
                 "nimbusdesk.search.limit": limit,
+                "nimbusdesk.knowledge.ranking": ranking,
                 "nimbusdesk.knowledge.index_version": (
                     KNOWLEDGE_INDEX_VERSION
                 ),
@@ -55,6 +59,18 @@ async def search_knowledge(
         distance = KnowledgeChunk.embedding.cosine_distance(vector).label(
             "distance"
         )
+        if ranking == "hybrid":
+            text_query = func.websearch_to_tsquery("russian", query)
+            lexical_rank = func.ts_rank_cd(
+                func.to_tsvector(
+                    "russian",
+                    KnowledgeDocument.title + " " + KnowledgeChunk.text,
+                ),
+                text_query,
+            )
+            ordering = distance - 0.25 * lexical_rank
+        else:
+            ordering = distance
         access_rule = or_(
             KnowledgeDocument.scope == "public",
             and_(
@@ -81,7 +97,7 @@ async def search_knowledge(
                 KnowledgeDocument.status == "current",
                 access_rule,
             )
-            .order_by(distance)
+            .order_by(ordering)
             .limit(limit)
         )
         rows = (await session.execute(statement)).all()
