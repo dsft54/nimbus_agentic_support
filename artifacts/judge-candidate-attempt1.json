@@ -1,0 +1,11 @@
+{
+  "config": "candidate",
+  "attempt": 1,
+  "judge_model": "qwen2.5-7b-instruct",
+  "judge_prompt_version": "single-fact-judge-v1",
+  "facts_total": 15,
+  "facts_supported": 12,
+  "facts_score": 0.8,
+  "judge_input_tokens": 4787,
+  "judge_output_tokens": 705
+}
