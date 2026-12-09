@@ -4,7 +4,7 @@ COMPOSE := docker compose
 ATTEMPT ?= 1
 CONCURRENCY ?= 4
 
-.PHONY: up up-llm migrate seed index-knowledge reindex-memoryllm test down clean eval load
+.PHONY: up up-llm migrate seed index-knowledge reindex-memory health health-llm test down clean eval load judge release-check
 
 up:
 	$(COMPOSE) up -d --build --wait
@@ -74,3 +74,15 @@ load:
 		--count 30 \
 		--warmup 3 \
 		--output-prefix artifacts/load-$(CONFIG)-c$(CONCURRENCY)
+
+judge:
+	uv run python -m scripts.judge_facts \
+		--config $(CONFIG) \
+		--attempt $(ATTEMPT) \
+		--output-prefix artifacts/judge-$(CONFIG)-attempt$(ATTEMPT)
+
+release-check:
+	$(MAKE) test
+	ALLOW_CASE_RESET=yes uv run python -m scripts.run_cases \
+		--cases data/cases_custom.jsonl \
+		--output artifacts/release-check.jsonl

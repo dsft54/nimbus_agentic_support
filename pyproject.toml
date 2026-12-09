@@ -1,7 +1,7 @@
 [project]
 name = "nimbusdesk-support"
 version = "0.1.0"
-description = "Add your description here"
+description = "Local NimbusDesk support agent with RAG, memory and tools"
 authors = [
     { name = "GS", email = "ht1893vb@gmail.com" }
 ]

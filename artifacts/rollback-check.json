@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "conversation_id": "Ce80ffb28e2314a49a13d8f99f8a0bdcb",
+  "messages_preserved": 4,
+  "baseline_first": {
+    "request_id": "Rf0625afd0715463f8158dc7e45d22217",
+    "answer": "Да, на тарифе Team максимальный размер загружаемого файла составляет 1024 МиБ, так что 800 МиБ вполне подходит под эти ограничения. Если у вас возникнут проблемы с загрузкой, пожалуйста, укажите более подробную информацию о проблеме, и я помогу вам решить её.\n\nИсточники:\n- `upload_limits` (версия 2)\n- `storage_quota` (версия 1)\n- `public_links` (версия 2)\n- `deleted_retention` (версия 2)",
+    "state": "completed",
+    "config_version": "baseline",
+    "trace_id": "a9706e6757b9b946f651ff1c49b0b40c",
+    "replay": false
+  },
+  "candidate_second": {
+    "request_id": "R7772d1140a034693921838eef50a8cf9",
+    "answer": "Ваш текущий тариф — Team. Организация находится в регионе eu. Использовано хранилище: 480 ГиБ из лимита 500 ГиБ.\n\nЕсли у вас возникнут вопросы или потребуется изменение тарифа, пожалуйста, дайте знать!\n\nИсточники:\n- `plan_changes` (версия 1)\n- `support_priority` (версия 2)\n- `upload_limits` (версия 2)\n- `aurora_rules` (версия 1)",
+    "state": "completed",
+    "config_version": "candidate",
+    "trace_id": "662689f36156b2c10bc3479e4da4a6c2",
+    "replay": false
+  },
+  "rollback_replays": [
+    "Rf0625afd0715463f8158dc7e45d22217",
+    "R7772d1140a034693921838eef50a8cf9"
+  ]
+}

@@ -1,0 +1,1698 @@
+{
+  "data": [
+    {
+      "traceID": "f92579ce59b126b4afe6faf1e6847572",
+      "spans": [
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "cb433ed7ed01e7d7",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981953144,
+          "duration": 1124,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT identities.user_id, identities.tenant_id, identities.role \nFROM identities \nWHERE identities.user_id = $1::VARCHAR"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "e3aec2ded3e75c83",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981961740,
+          "duration": 547,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT service_statuses.service_id, service_statuses.region, service_statuses.status, service_statuses.incident_id, service_statuses.description \nFROM service_statuses \nWHERE service_statuses.service_id = $1::VARCHAR AND service_statuses.region = $2::VARCHAR"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "5f5b178aa97e1fd0",
+          "operationName": "INSERT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981963287,
+          "duration": 777,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "INSERT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO tickets (ticket_id, user_id, tenant_id, service_id, subject, description, priority, status) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR) RETURNING tickets.created_at"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "781f13090fb11993",
+          "operationName": "POST",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981935513,
+          "duration": 33868,
+          "tags": [
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 500
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://domain:8002/v1/tickets"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.httpx"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "0140a84d1624e3fd",
+          "operationName": "connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981938857,
+          "duration": 9436,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "b88cf818e5a41434",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981960350,
+          "duration": 588,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT accounts.tenant_id, accounts.name, accounts.plan, accounts.region, accounts.storage_used_gib, accounts.storage_limit_gib \nFROM accounts \nWHERE accounts.tenant_id = $1::VARCHAR"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "e52f0ce25c56c6c0",
+          "operationName": "POST /v1/proposals/{proposal_id}/confirm http send",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981970941,
+          "duration": 37,
+          "tags": [
+            {
+              "key": "asgi.event.type",
+              "type": "string",
+              "value": "http.response.start"
+            },
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 503
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.fastapi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "949b13b1c0ef0e71",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981933212,
+          "duration": 505,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT ticket_proposals.proposal_id, ticket_proposals.conversation_id, ticket_proposals.user_id, ticket_proposals.revision, ticket_proposals.service_id, ticket_proposals.subject, ticket_proposals.description, ticket_proposals.priority, ticket_proposals.content_hash, ticket_proposals.status, ticket_proposals.ticket_id, ticket_proposals.created_at, ticket_proposals.confirmed_at \nFROM ticket_proposals \nWHERE ticket_proposals.proposal_id = $1::VARCHAR"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "e5856956fd5ff672",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981932229,
+          "duration": 323,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT conversations.conversation_id, conversations.user_id, conversations.created_at \nFROM conversations \nWHERE conversations.conversation_id = $1::VARCHAR AND conversations.user_id = $2::VARCHAR FOR UPDATE"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "8ddfa671504f813f",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981931363,
+          "duration": 568,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT ticket_proposals.conversation_id \nFROM ticket_proposals \nWHERE ticket_proposals.proposal_id = $1::VARCHAR AND ticket_proposals.user_id = $2::VARCHAR"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "74a8ba2ae8b1bfe9",
+          "operationName": "POST /v1/tickets http send",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981968986,
+          "duration": 8,
+          "tags": [
+            {
+              "key": "asgi.event.type",
+              "type": "string",
+              "value": "http.response.body"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.fastapi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "ac94214348303d38",
+          "operationName": "POST /v1/tickets http receive",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981938008,
+          "duration": 18,
+          "tags": [
+            {
+              "key": "asgi.event.type",
+              "type": "string",
+              "value": "http.request"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.fastapi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "62060d3f37910b59",
+          "operationName": "POST /v1/tickets http send",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981968764,
+          "duration": 18,
+          "tags": [
+            {
+              "key": "asgi.event.type",
+              "type": "string",
+              "value": "http.response.start"
+            },
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 500
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.fastapi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "5046ce26b9c787aa",
+          "operationName": "INSERT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981964552,
+          "duration": 709,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "INSERT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "INSERT INTO ticket_creation_requests (user_id, idempotency_key, request_hash, ticket_id) VALUES ($1::VARCHAR, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR) RETURNING ticket_creation_requests.created_at"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "071fc91eeb185ba6",
+          "operationName": "connect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981925819,
+          "duration": 496,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "b0799dcf7fcccd06",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981926497,
+          "duration": 328,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT identities.user_id, identities.tenant_id, identities.role \nFROM identities \nWHERE identities.user_id = $1::VARCHAR"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "b6cf1cf0aa159401",
+          "operationName": "POST /v1/proposals/{proposal_id}/confirm",
+          "references": [],
+          "startTime": 1796813981924408,
+          "duration": 47054,
+          "tags": [
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "172.20.0.6:8000"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/proposals/{proposal_id}/confirm"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.server_name",
+              "type": "string",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 503
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/v1/proposals/Pb9c320c4ecf948a4a315ec83ab8ba96b/confirm"
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://127.0.0.1:8000/v1/proposals/Pb9c320c4ecf948a4a315ec83ab8ba96b/confirm"
+            },
+            {
+              "key": "http.user_agent",
+              "type": "string",
+              "value": "python-httpx/0.29.0"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.host.port",
+              "type": "int64",
+              "value": 8000
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.20.0.1"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 53040
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.fastapi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "51855a7dbb04aac3",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981934824,
+          "duration": 230,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT ticket_proposals.proposal_id, ticket_proposals.conversation_id, ticket_proposals.user_id, ticket_proposals.revision, ticket_proposals.service_id, ticket_proposals.subject, ticket_proposals.description, ticket_proposals.priority, ticket_proposals.content_hash, ticket_proposals.status, ticket_proposals.ticket_id, ticket_proposals.created_at, ticket_proposals.confirmed_at \nFROM ticket_proposals \nWHERE ticket_proposals.conversation_id = $1::VARCHAR ORDER BY ticket_proposals.revision DESC \n LIMIT $2::INTEGER"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "cbc8704ca896cc02",
+          "operationName": "POST /v1/tickets",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "781f13090fb11993"
+            }
+          ],
+          "startTime": 1796813981937116,
+          "duration": 31921,
+          "tags": [
+            {
+              "key": "error",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "key": "http.flavor",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "http.host",
+              "type": "string",
+              "value": "172.20.0.5:8002"
+            },
+            {
+              "key": "http.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/v1/tickets"
+            },
+            {
+              "key": "http.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "http.server_name",
+              "type": "string",
+              "value": "domain:8002"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 500
+            },
+            {
+              "key": "http.target",
+              "type": "string",
+              "value": "/v1/tickets"
+            },
+            {
+              "key": "http.url",
+              "type": "string",
+              "value": "http://domain:8002/v1/tickets"
+            },
+            {
+              "key": "http.user_agent",
+              "type": "string",
+              "value": "python-httpx/0.29.0"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.host.port",
+              "type": "int64",
+              "value": 8002
+            },
+            {
+              "key": "net.peer.ip",
+              "type": "string",
+              "value": "172.20.0.6"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 54298
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.fastapi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "otel.status_code",
+              "type": "string",
+              "value": "ERROR"
+            },
+            {
+              "key": "otel.status_description",
+              "type": "string",
+              "value": "ConnectionResetError: Injected lost write response"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            }
+          ],
+          "logs": [
+            {
+              "timestamp": 1796813981968711,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "exception"
+                },
+                {
+                  "key": "exception.escaped",
+                  "type": "string",
+                  "value": "False"
+                },
+                {
+                  "key": "exception.message",
+                  "type": "string",
+                  "value": "Injected lost write response"
+                },
+                {
+                  "key": "exception.stacktrace",
+                  "type": "string",
+                  "value": "Traceback (most recent call last):\n  File \"/app/.venv/lib/python3.12/site-packages/opentelemetry/instrumentation/fastapi/__init__.py\", line 375, in __call__\n    await self.app(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py\", line 151, in __call__\n    await self.app(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/_body_limit.py\", line 80, in __call__\n    await self.app(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/middleware/base.py\", line 203, in __call__\n    response = await self.dispatch_func(request, call_next)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/nimbusdesk_support/telemetry.py\", line 46, in add_trace_id\n    response = await call_next(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/middleware/base.py\", line 179, in call_next\n    raise app_exc from app_exc.__cause__ or app_exc.__context__\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/middleware/base.py\", line 149, in coro\n    await self.app(scope, receive_or_disconnect, send_no_error)\n  File \"/app/.venv/lib/python3.12/site-packages/nimbusdesk_support/faults.py\", line 38, in __call__\n    await self.app(scope, receive, interrupt_response)\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__\n    await self.app(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/routing.py\", line 683, in __call__\n    await self.middleware_stack(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/routing.py\", line 2930, in app\n    await route.handle(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/routing.py\", line 1917, in handle\n    await self.original_router.handle(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/routing.py\", line 3016, in handle\n    await included_router._handle_selected(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/routing.py\", line 1946, in _handle_selected\n    await original_route.handle(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/routing.py\", line 1374, in handle\n    await effective_context.app(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/routing.py\", line 176, in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app\n    raise exc\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app\n    await app(scope, receive, sender)\n  File \"/app/.venv/lib/python3.12/site-packages/fastapi/routing.py\", line 163, in app\n    await response(scope, receive, send)\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/responses.py\", line 171, in __call__\n    await send({\"type\": \"http.response.start\", \"status\": self.status_code, \"headers\": self.raw_headers})\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 39, in sender\n    await send(message)\n  File \"/app/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py\", line 39, in sender\n    await send(message)\n  File \"/app/.venv/lib/python3.12/site-packages/nimbusdesk_support/faults.py\", line 35, in interrupt_response\n    raise ConnectionResetError(\"Injected lost write response\")\nConnectionResetError: Injected lost write response\n"
+                },
+                {
+                  "key": "exception.type",
+                  "type": "string",
+                  "value": "ConnectionResetError"
+                }
+              ]
+            }
+          ],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "e017a6cd2fbdfd13",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981954909,
+          "duration": 2740,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT pg_advisory_xact_lock(hashtext($1))"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "c47a9bdb233d489c",
+          "operationName": "SELECT",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "cbc8704ca896cc02"
+            }
+          ],
+          "startTime": 1796813981958722,
+          "duration": 900,
+          "tags": [
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "SELECT"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "SELECT ticket_creation_requests.user_id, ticket_creation_requests.idempotency_key, ticket_creation_requests.request_hash, ticket_creation_requests.ticket_id, ticket_creation_requests.created_at \nFROM ticket_creation_requests \nWHERE ticket_creation_requests.user_id = $1::VARCHAR AND ticket_creation_requests.idempotency_key = $2::VARCHAR"
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "postgresql"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "nimbusdesk"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "net.peer.name",
+              "type": "string",
+              "value": "postgres"
+            },
+            {
+              "key": "net.peer.port",
+              "type": "int64",
+              "value": 5432
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.sqlalchemy"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "68ceb522d297bf73",
+          "operationName": "POST /v1/proposals/{proposal_id}/confirm http send",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981971361,
+          "duration": 8,
+          "tags": [
+            {
+              "key": "asgi.event.type",
+              "type": "string",
+              "value": "http.response.body"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.fastapi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "f92579ce59b126b4afe6faf1e6847572",
+          "spanID": "763e37d18ab903d3",
+          "operationName": "POST /v1/proposals/{proposal_id}/confirm http send",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "f92579ce59b126b4afe6faf1e6847572",
+              "spanID": "b6cf1cf0aa159401"
+            }
+          ],
+          "startTime": 1796813981971437,
+          "duration": 8,
+          "tags": [
+            {
+              "key": "asgi.event.type",
+              "type": "string",
+              "value": "http.response.body"
+            },
+            {
+              "key": "internal.span.format",
+              "type": "string",
+              "value": "otlp"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "opentelemetry.instrumentation.fastapi"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "0.67b1"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "nimbusdesk-domain",
+          "tags": [
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "5559b6b0-c200-461c-a636-4d826bee8d48"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.46.1"
+            }
+          ]
+        },
+        "p2": {
+          "serviceName": "nimbusdesk-support",
+          "tags": [
+            {
+              "key": "service.instance.id",
+              "type": "string",
+              "value": "9a5f60a1-0d32-4e6c-bfc1-5d7d64c34360"
+            },
+            {
+              "key": "telemetry.sdk.language",
+              "type": "string",
+              "value": "python"
+            },
+            {
+              "key": "telemetry.sdk.name",
+              "type": "string",
+              "value": "opentelemetry"
+            },
+            {
+              "key": "telemetry.sdk.version",
+              "type": "string",
+              "value": "1.46.1"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

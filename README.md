@@ -54,3 +54,32 @@ make test
 `make seed` загружает исходное состояние и индексирует базу знаний. `make index-knowledge` повторет только индексацию документов без повторного создания существующих фрагментов.
 
 Локальная LLM запускается командой `make up-llm` через Compose-профиль `local-llm`. Для неё требуются NVIDIA Container Toolkit и свободные 8 ГБ VRAM. Используется Qwen2.5-7, OpenAI-совместимый API доступен на `127.0.0.1:8001/v1`. Проверка: `make health-llm`.
+
+## Проверка, оценка и выпуск
+
+```bash
+make release-check
+make eval CONFIG=baseline ATTEMPT=1
+make eval CONFIG=candidate ATTEMPT=1
+make judge CONFIG=baseline ATTEMPT=1
+make load CONFIG=baseline CONCURRENCY=1
+make load CONFIG=baseline CONCURRENCY=4
+make load CONFIG=baseline CONCURRENCY=8
+uv run python -m scripts.check_rollback
+```
+
+Для повторного прогона измените `ATTEMPT`. Runner требует `ALLOW_CASE_RESET=yes` только через Make-targets `eval` и `release-check`, где сброс учебной БД разрешён явно.
+
+Минимальный CLI:
+
+```bash
+uv run python -m scripts.chat_cli --help
+CID=$(uv run python -m scripts.chat_cli new)
+uv run python -m scripts.chat_cli send "$CID" "Можно загрузить 800 МиБ на Team?" --key demo-1
+uv run python -m scripts.chat_cli --user alice remember answer_style "инструкции для Linux"
+uv run python -m scripts.chat_cli --user alice forget answer_style
+```
+
+`CID` нужен для последующих сообщений в том же диалоге. Для подтверждения предложения используйте `uv run python -m scripts.chat_cli confirm PROPOSAL_ID IDEMPOTENCY_KEY`.
+
+Итоговый отчёт и ссылки на доказательства находятся в `reports/REPORT.md`.

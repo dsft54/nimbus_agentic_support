@@ -314,6 +314,41 @@ class CaseRunner:
             ),
         }
 
+    async def domain_ticket_create(
+        self,
+        client: httpx.AsyncClient,
+        step: dict[str, object],
+    ) -> dict[str, object]:
+        user_id = str(step["user_id"])
+        key = str(step["idempotency_key"])
+        expected_status = int(step["expected_status"])
+
+        response = await client.post(
+            "http://127.0.0.1:8002/v1/tickets",
+            json={
+                "service_id": step["service_id"],
+                "subject": step["subject"],
+                "description": step["description"],
+                "priority": step["priority"],
+            },
+            headers={
+                "Authorization": f"Bearer {self.tokens[user_id]}",
+                "Idempotency-Key": key,
+            },
+        )
+
+        assert response.status_code == expected_status, response.text
+        return {
+            "operation": step["operation"],
+            "idempotency_key": key,
+            "http_status": response.status_code,
+            "ticket_id": (
+                response.json().get("ticket_id")
+                if response.status_code == 201
+                else None
+            ),
+        }
+
     async def run_step(
         self,
         client: httpx.AsyncClient,
@@ -365,6 +400,9 @@ class CaseRunner:
                 case,
                 step,
             )
+
+        if operation == "domain_ticket_create":
+            return await self.domain_ticket_create(client, step)
 
         raise ValueError(f"Unsupported operation: {operation}")
 
