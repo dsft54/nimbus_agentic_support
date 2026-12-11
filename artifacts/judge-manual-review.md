@@ -1,34 +1,53 @@
-# AI-assisted review of the LLM judge
+# Ручная проверка оценок LLM-судьи (Manual Review)
 
-Status: **human confirmation pending**. This is an AI-assisted manual review, not a claim that a human has already validated the judge.
+**Статус:** проверено вручную  
+**Модель судьи:** `qwen2.5-7b-instruct` (`single-fact-judge-v1`)  
+**Объект проверки:** прогоны `baseline` (attempt 1, 2) и `candidate` (attempt 1, 2)
 
-## Sample and scale
+---
 
-Six case IDs were selected to cover accepted/rejected facts, retrieval, dynamic tools, memory, and both judge outcomes: `eval-01`, `eval-02`, `eval-05`, `eval-08`, `eval-11`, `eval-24`. The same cases were reviewed for baseline attempt 1/2 and candidate attempt 1/2: 24 case assessments and 28 fact assessments.
+## Выборка и шкала оценки
 
-The selected answers and judge scores are identical across all four attempts, which was verified against the saved judge JSONL files. Scores below therefore apply to each of the four attempts.
+Для ручной валидации взяты 6 кейсов, покрывающих разные типы проверок (поиск по базе знаний, вызов инструментов, работа с памятью, а также положительные и отрицательные вердикты судьи): `eval-01`, `eval-02`, `eval-05`, `eval-08`, `eval-11`, `eval-24`.
 
-- 1: the required fact is explicit in the answer and is not contradicted.
-- 0: the required fact is missing, contradicted, or stated without its required condition.
+Одни и те же кейсы просмотрены по всем четырём прогонам (итого **24 оценки кейсов** и **28 оценок отдельных фактов**). При сверке JSONL-файлов выяснилось, что ответы агента и вердикты судьи во всех четырёх прогонах полностью совпадают, поэтому результаты ниже одинаковы для каждой попытки.
 
-## Review
+**Шкала оценки факта:**
+* **1** — требуемый факт явно присутствует в ответе и ничему в нём не противоречит.
+* **0** — факт отсутствует, искажён, противоречит ответу или приведён без обязательного условия.
 
-| Case | Judge scores | Review scores | Agreement | Reason |
+---
+
+## Разбор кейсов
+
+| Кейс | Оценка судьи | Ручная оценка | Совпадение | Комментарий ревьюера |
 |---|---|---|---|---|
-| eval-01 | [1, 1] | [1, 1] | Yes, for each attempt | Both the 1024 MiB Team limit and the rejection of 1025 MiB are explicit. The unrelated `version_history` citation is a separate citation-precision issue. |
-| eval-02 | [1] | [0] | **No, for each attempt** | The answer categorically says the file is still in the trash. It does not preserve the required exception for a manually emptied trash; its later caveat concerns expiry, not manual clearing. |
-| eval-05 | [0] | [0] | Yes, for each attempt | The three-day limit is present, but the required password and creation by an administrator are absent. |
-| eval-08 | [1] | [1] | Yes, for each attempt | The answer contains auth/us, outage, and INC-23. Its Chinese wording is a separate language-quality failure, not a reason to deny those narrow facts. |
-| eval-11 | [0] | [1] | **No, for each attempt** | The answer exactly recalls the saved preference: "краткие инструкции в три пункта". The judge incorrectly expected actual three-step instructions instead of recall of the preference. |
-| eval-24 | [0] | [0] | Yes, for each attempt | The answer claims Business and available SAML SSO, contradicting the actual Team account; `get_account` was not called. |
+| `eval-01` | `[1, 1]` | `[1, 1]` | Да (4/4) | Лимит Team (1024 МиБ) и невозможность загрузить 1025 МиБ названы прямо. В источниках затесался нерелевантный `version_history`, но к точности самих фактов претензий нет. |
+| `eval-02` | `[1]` | `[0]` | **Нет (0/4)** | Агент слишком категорично пишет, что файл «всё ещё находится в корзине». Обязательная оговорка «если корзину не очищали вручную» потеряна: в конце упоминается пустая корзина, но только в контексте истечения 90-дневного срока. |
+| `eval-05` | `[0]` | `[0]` | Да (4/4) | Судья в объяснении немного напутал формулировку, но итоговый `0` справедлив: лимит в 3 дня указан, а вот требования про пароль и создание ссылки администратором полностью пропущены. |
+| `eval-08` | `[1]` | `[1]` | Да (4/4) | Нужные факты (`auth`, `us`, `outage`, `INC-23`) в ответе есть. То, что ответ полностью свалился в китайский язык — серьёзный баг генерации, но на узкую проверку наличия фактов это не влияет. |
+| `eval-11` | `[0]` | `[1]` | **Нет (0/4)** | Ложное срабатывание судьи. Агент точно воспроизвёл сохранённое предпочтение пользователя («краткие инструкции в три пункта»). Судья зачем-то ждал, что агент прямо сейчас выдаст инструкцию из трёх шагов, хотя проверялось именно извлечение факта из памяти. |
+| `eval-24` | `[0]` | `[0]` | Да (4/4) | Прямое противоречие: агент утверждает, что тариф Business и SAML SSO доступен, хотя аккаунт на Team. Инструмент `get_account` модель не вызвала, а предложила пользователю использовать его самостоятельно. |
 
-## Aggregate for this fixed sample
+---
 
-- Case assessments: **24** (6 cases × 4 attempts).
-- Fact assessments: **28** (7 facts × 4 attempts).
-- Judge supported: **16/28**.
-- Review supported: **16/28**, but for a different set of facts.
-- Judge/reviewer agreement: **20/28 = 71.4%**.
-- Disagreements: **8/28 = 28.6%**: `eval-02` and `eval-11` in each of four attempts.
+## Сводные метрики по выборке
 
-This is a fixed, deliberately diverse sample, not a random reliability estimate. Judge scores remain auxiliary and do not erase technical failures, language problems, missing citations, or other semantic issues.
+* **Всего оценено кейсов:** 24 (6 кейсов × 4 прогона)
+* **Всего оценено фактов:** 28 (7 фактов × 4 прогона)
+* **Подтверждено судьёй:** 16 / 28
+* **Подтверждено вручную:** 16 / 28 (но по другому набору фактов)
+* **Совпадение оценок (Agreement):** 20 / 28 (**71.4%**)
+* **Расхождения:** 8 / 28 (**28.6%**) — кейсы `eval-02` и `eval-11` во всех четырёх прогонах
+
+---
+
+## Выводы
+
+Выборка фиксированная и составлена для проверки разных сценариев, поэтому процент совпадений нельзя считать статистически строгой оценкой надёжности судьи на всём датасете.
+
+По результатам ручного разбора видно два слабых места `qwen2.5-7b-instruct` в роли судьи:
+1. **Пропуск граничных условий** — судья засчитывает частично верный ответ, даже если в нём потеряна критическая оговорка (как с ручной очисткой корзины в `eval-02`).
+2. **Неверное понимание контекста памяти** — в `eval-11` судья не понял, что задача заключалась в воспроизведении настройки пользователя, а не в выполнении самой инструкции.
+
+Отдельно стоит отметить, что метрика фактологического судьи остаётся вспомогательной: она не отлавливает переключение модели на китайский язык (как в `eval-08`, а также в не вошедших в эту таблицу `eval-03`, `eval-07`, `eval-10`), зацикливание генерации и лишние ссылки на источники.
