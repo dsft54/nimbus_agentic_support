@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "request_id": "R84a8759c07b44e83a9343e315e10a21d",
+  "state": "cancelled",
+  "error_code": "client_disconnected",
+  "trace": {
+    "status": "passed",
+    "trace_id": "87c0639513d846e78d74f7b9522959f2",
+    "spans": 32,
+    "required_spans": [
+      "chat.request",
+      "llm.chat"
+    ],
+    "output": "artifacts/traces/cancelled.json"
+  }
+}

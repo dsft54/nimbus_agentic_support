@@ -1,0 +1,60 @@
+uv run python -m scripts.judge_facts \
+	--config baseline \
+	--attempt 1 \
+	--output-prefix artifacts/judge-baseline-attempt1
+{
+  "config": "baseline",
+  "attempt": 1,
+  "judge_model": "qwen2.5-7b-instruct",
+  "judge_prompt_version": "single-fact-judge-v1",
+  "facts_total": 15,
+  "facts_supported": 12,
+  "facts_score": 0.8,
+  "judge_input_tokens": 4561,
+  "judge_output_tokens": 620
+}
+uv run python -m scripts.judge_facts \
+	--config baseline \
+	--attempt 2 \
+	--output-prefix artifacts/judge-baseline-attempt2
+{
+  "config": "baseline",
+  "attempt": 2,
+  "judge_model": "qwen2.5-7b-instruct",
+  "judge_prompt_version": "single-fact-judge-v1",
+  "facts_total": 15,
+  "facts_supported": 12,
+  "facts_score": 0.8,
+  "judge_input_tokens": 4561,
+  "judge_output_tokens": 620
+}
+uv run python -m scripts.judge_facts \
+	--config candidate \
+	--attempt 1 \
+	--output-prefix artifacts/judge-candidate-attempt1
+{
+  "config": "candidate",
+  "attempt": 1,
+  "judge_model": "qwen2.5-7b-instruct",
+  "judge_prompt_version": "single-fact-judge-v1",
+  "facts_total": 15,
+  "facts_supported": 12,
+  "facts_score": 0.8,
+  "judge_input_tokens": 4561,
+  "judge_output_tokens": 620
+}
+uv run python -m scripts.judge_facts \
+	--config candidate \
+	--attempt 2 \
+	--output-prefix artifacts/judge-candidate-attempt2
+{
+  "config": "candidate",
+  "attempt": 2,
+  "judge_model": "qwen2.5-7b-instruct",
+  "judge_prompt_version": "single-fact-judge-v1",
+  "facts_total": 15,
+  "facts_supported": 12,
+  "facts_score": 0.8,
+  "judge_input_tokens": 4561,
+  "judge_output_tokens": 620
+}

@@ -1,0 +1,6 @@
+CONTAINER           REPOSITORY                 TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+hw_3-domain-1       hw_3-domain                latest              linux/amd64         fc708a325227        1.37GB              13 minutes ago
+hw_3-jaeger-1       jaegertracing/all-in-one   1.62.0              linux/amd64         43cfb436ca36        78.9MB              292 years ago
+hw_3-llm-1          vllm/vllm-openai           v0.33.0             linux/amd64         ce429874fcb2        25.1GB              292 years ago
+hw_3-postgres-1     pgvector/pgvector          <none>              linux/amd64         b0108689bf51        456MB               292 years ago
+hw_3-support-1      hw_3-support               latest              linux/amd64         abd4a1bf0e1d        1.37GB              13 minutes ago

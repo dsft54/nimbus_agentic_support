@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "initial_timeout_cleanup_status": {
+    "reindex_keep": 204,
+    "reindex_delete": 404
+  },
+  "records_after_reindex": [
+    {
+      "memory_key": "reindex_delete",
+      "version": 2,
+      "deleted": true,
+      "indexed": false,
+      "embedding_version": null
+    },
+    {
+      "memory_key": "reindex_keep",
+      "version": 3,
+      "deleted": false,
+      "indexed": true,
+      "embedding_version": 3
+    }
+  ],
+  "search_keys_after_reindex": [
+    "reindex_keep"
+  ],
+  "deleted_memory_restored_to_index": false
+}

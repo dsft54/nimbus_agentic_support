@@ -25,5 +25,6 @@ htmlcov/
 
 # Локальные логи
 *.log
+!artifacts/logs/**/*.log
 # Локальные эксперименты
 tmp/

@@ -1,0 +1,22 @@
+{
+  "measured_at": "2026-12-09T15:41:15.715730+00:00",
+  "config": "candidate",
+  "concurrency": 1,
+  "count": 30,
+  "warmup": 3,
+  "success": 30,
+  "errors": 0,
+  "cancelled": 0,
+  "llm_retries": 0,
+  "wall_seconds": 152.05033692599682,
+  "throughput_rps": 0.19730308137759048,
+  "ttft_p50_ms": 2669.453891503508,
+  "ttft_p95_ms": 7825.347149348089,
+  "duration_p50_ms": 4661.563993999152,
+  "duration_p95_ms": 10676.531171204258,
+  "input_tokens": 116151,
+  "output_tokens": 5379,
+  "input_tokens_per_success": 3871.7,
+  "output_tokens_per_success": 179.3,
+  "p95_note": "30 requests is a small sample; p95 is approximate"
+}

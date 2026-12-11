@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "measured_at": "2026-12-09T14:30:06.371857+00:00",
+  "document_id": "demo_document_update",
+  "versions_before": [
+    1
+  ],
+  "versions_after": [
+    2
+  ],
+  "chunks_after_update": 2,
+  "chunks_after_reindex": 2,
+  "source_corpus_modified": false
+}

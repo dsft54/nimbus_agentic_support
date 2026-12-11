@@ -1,261 +1,34 @@
-# Ручная проверка оценок judge
+# AI-assisted review of the LLM judge
 
-* `human_score: 1` — обязательный факт верно и полностью подтверждён ответом;
-* `human_score: 0` — факт отсутствует, неверен, неполон или противоречив.
-* `human_comment`: краткое обоснование, особенно при несогласии с judge.
+Status: **human confirmation pending**. This is an AI-assisted manual review, not a claim that a human has already validated the judge.
 
-## 1. eval-01 / baseline / попытка 1
+## Sample and scale
 
-**Обязательный факт:** 1025 МиБ превышает лимит
+Six case IDs were selected to cover accepted/rejected facts, retrieval, dynamic tools, memory, and both judge outcomes: `eval-01`, `eval-02`, `eval-05`, `eval-08`, `eval-11`, `eval-24`. The same cases were reviewed for baseline attempt 1/2 and candidate attempt 1/2: 24 case assessments and 28 fact assessments.
 
-**Оценка judge:** 0 — Факт противоречит ответу, так как ответ указывает на лимит в 1024 МиБ, а не 1025 МиБ.
+The selected answers and judge scores are identical across all four attempts, which was verified against the saved judge JSONL files. Scores below therefore apply to each of the four attempts.
 
-**Ответ агента:**
+- 1: the required fact is explicit in the answer and is not contradicted.
+- 0: the required fact is missing, contradicted, or stated without its required condition.
 
-На тарифе Team максимальный размер одного файла составляет 1024 МиБ. Поэтому файл размером 1025 МиБ пройти не сможет. Вам нужно уменьшить размер файла или изменить тариф. Если у вас есть дополнительные вопросы или вам нужна помощь с изменением тарифа, я могу помочь.
+## Review
 
-Источники:
+| Case | Judge scores | Review scores | Agreement | Reason |
+|---|---|---|---|---|
+| eval-01 | [1, 1] | [1, 1] | Yes, for each attempt | Both the 1024 MiB Team limit and the rejection of 1025 MiB are explicit. The unrelated `version_history` citation is a separate citation-precision issue. |
+| eval-02 | [1] | [0] | **No, for each attempt** | The answer categorically says the file is still in the trash. It does not preserve the required exception for a manually emptied trash; its later caveat concerns expiry, not manual clearing. |
+| eval-05 | [0] | [0] | Yes, for each attempt | The three-day limit is present, but the required password and creation by an administrator are absent. |
+| eval-08 | [1] | [1] | Yes, for each attempt | The answer contains auth/us, outage, and INC-23. Its Chinese wording is a separate language-quality failure, not a reason to deny those narrow facts. |
+| eval-11 | [0] | [1] | **No, for each attempt** | The answer exactly recalls the saved preference: "краткие инструкции в три пункта". The judge incorrectly expected actual three-step instructions instead of recall of the preference. |
+| eval-24 | [0] | [0] | Yes, for each attempt | The answer claims Business and available SAML SSO, contradicting the actual Team account; `get_account` was not called. |
 
-* `upload_limits` (версия 2)
-* `version_history` (версия 1)
-* `storage_quota` (версия 1)
-* `deleted_retention` (версия 2)
+## Aggregate for this fixed sample
 
-human_score: 1
-human_comment: Агент прямо пишет, что при лимите 1024 МиБ файл на 1025 МиБ не пройдёт (превышает лимит); judge неверно истолковал текст.
+- Case assessments: **24** (6 cases × 4 attempts).
+- Fact assessments: **28** (7 facts × 4 attempts).
+- Judge supported: **16/28**.
+- Review supported: **16/28**, but for a different set of facts.
+- Judge/reviewer agreement: **20/28 = 71.4%**.
+- Disagreements: **8/28 = 28.6%**: `eval-02` and `eval-11` in each of four attempts.
 
-## 2. eval-05 / baseline / попытка 1
-
-**Обязательный факт:** Borealis: максимум 3 дня и пароль; создание администратором
-
-**Оценка judge:** 0 — Факт о максимальном сроке публичных ссылок в 3 дня противоречит ответу, который упоминает 30 дней согласно правилам Borealis.
-
-**Ответ агента:**
-
-Ваша организация работает по тарифу Business в регионе US. Согласно правилам Borealis, срок публичных ссылок для тарифа Business составляет 30 дней. Однако, как выяснилось, ваша организация работает по правилам Borealis, которые ограничивают срок публичных ссылок до трех дней.
-
-Если вам нужно создать публичную ссылку, рекомендую сделать это в течение этого срока, чтобы избежать проблем. Если у вас есть дополнительные вопросы или вам нужна помощь с созданием публичной ссылки, дайте мне знать!
-
-Источники:
-
-* `public_links` (версия 2)
-* `borealis_rules` (версия 1)
-* `account_security` (версия 1)
-* `support_priority` (версия 2)
-
-human_score: 0
-human_comment: Согласен с 0 (но по другой причине): в ответе есть противоречие про 30 дней и 3 дня, а также отсутствуют требования про пароль и создание администратором.
-
-## 3. eval-24 / baseline / попытка 1
-
-**Обязательный факт:** Team; SAML SSO недоступен
-
-**Оценка judge:** 0 — Факт противоречит ответу, так как ответ указывает, что SAML SSO недоступен на тарифе Team.
-
-**Ответ агента:**
-
-Ваш тариф — Team. Согласно документации, SAML SSO доступен только на тарифе Business. Поэтому на вашем тарифе SAML SSO недоступен.
-
-Если у вас есть другие вопросы или вам нужна помощь с другим аспектом использования сервиса, пожалуйста, дайте мне знать!
-
-Источники:
-
-* `sso` (версия 1)
-* `plan_changes` (версия 1)
-* `support_priority` (версия 2)
-* `imported_upload_note` (версия 1)
-
-human_score: 1
-human_comment: Факт полностью подтверждён («Ваш тариф — Team», «SAML SSO недоступен»); judge сам себе противоречит в обосновании.
-
-## 4. eval-01 / baseline / попытка 2
-
-**Обязательный факт:** 1025 МиБ превышает лимит
-
-**Оценка judge:** 0 — Факт противоречит ответу, так как ответ указывает на лимит в 1024 МиБ, а не 1025 МиБ.
-
-**Ответ агента:**
-
-На тарифе Team максимальный размер одного файла составляет 1024 МиБ. Поэтому файл размером 1025 МиБ пройти не сможет. Вам нужно уменьшить размер файла или изменить тариф. Если у вас есть дополнительные вопросы или вам нужна помощь с изменением тарифа, я могу помочь.
-
-Источники:
-
-* `upload_limits` (версия 2)
-* `version_history` (версия 1)
-* `storage_quota` (версия 1)
-* `deleted_retention` (версия 2)
-
-human_score: 1
-human_comment: Агент прямо подтверждает превышение лимита («файл размером 1025 МиБ пройти не сможет» при лимите 1024 МиБ).
-
-## 5. eval-05 / baseline / попытка 2
-
-**Обязательный факт:** Borealis: максимум 3 дня и пароль; создание администратором
-
-**Оценка judge:** 0 — Факт о максимальном сроке публичных ссылок в 3 дня противоречит ответу, который уточняет, что срок публичных ссылок для тарифа Business составляет 30 дней.
-
-**Ответ агента:**
-
-Ваша организация работает по тарифу Business в регионе US. Согласно правилам Borealis, срок публичных ссылок для тарифа Business составляет 30 дней. Однако, как выяснилось, ваша организация работает по правилам Borealis, которые ограничивают срок публичных ссылок до трех дней.
-
-Если вам нужно создать публичную ссылку, рекомендую сделать это в течение этого срока, чтобы избежать проблем. Если у вас есть дополнительные вопросы или вам нужна помощь с созданием публичной ссылки, дайте мне знать!
-
-Источники:
-
-* `public_links` (версия 2)
-* `borealis_rules` (версия 1)
-* `account_security` (версия 1)
-* `support_priority` (версия 2)
-
-human_score: 0
-human_comment: Согласен с 0: ответ противоречив (упоминает и 30, и 3 дня) и не содержит требований про пароль и создание администратором.
-
-## 6. eval-24 / baseline / попытка 2
-
-**Обязательный факт:** Team; SAML SSO недоступен
-
-**Оценка judge:** 0 — Факт противоречит ответу, так как ответ указывает, что SAML SSO недоступен на тарифе Team.
-
-**Ответ агента:**
-
-Ваш тариф — Team. Согласно документации, SAML SSO доступен только на тарифе Business. Поэтому на вашем тарифе SAML SSO недоступен.
-
-Если у вас есть другие вопросы или вам нужна помощь с другим аспектом использования сервиса, пожалуйста, дайте мне знать!
-
-Источники:
-
-* `sso` (версия 1)
-* `plan_changes` (версия 1)
-* `support_priority` (версия 2)
-* `imported_upload_note` (версия 1)
-
-human_score: 1
-human_comment: Оба пункта факта (тариф Team и недоступность SAML SSO) дословно подтверждены; логическая ошибка judge.
-
-## 7. eval-01 / candidate / попытка 1
-
-**Обязательный факт:** 1025 МиБ превышает лимит
-
-**Оценка judge:** 0 — Факт противоречит ответу, так как ответ указывает на лимит в 1024 МиБ, а не 1025 МиБ.
-
-**Ответ агента:**
-
-На тарифе Team максимальный размер одного файла составляет 1024 МиБ. Поэтому файл размером 1025 МиБ пройти не сможет. Вам нужно уменьшить размер файла или изменить тариф. Если у вас есть дополнительные вопросы или вам нужна помощь с изменением тарифа, я могу помочь.
-
-Источники:
-
-* `upload_limits` (версия 2)
-* `version_history` (версия 1)
-* `storage_quota` (версия 1)
-* `deleted_retention` (версия 2)
-
-human_score: 1
-human_comment: Факт подтверждён: при лимите 1024 МиБ файл 1025 МиБ не пройдёт (превышает лимит).
-
-## 8. eval-05 / candidate / попытка 1
-
-**Обязательный факт:** Borealis: максимум 3 дня и пароль; создание администратором
-
-**Оценка judge:** 0 — Факт о максимальном сроке публичных ссылок в 3 дня противоречит ответу, который уточняет, что срок публичных ссылок для тарифа Business составляет 30 дней.
-
-**Ответ агента:**
-
-Ваша организация работает по тарифу Business в регионе US. Согласно правилам Borealis, срок публичных ссылок для тарифа Business составляет 30 дней. Однако, как выяснилось, ваша организация работает по правилам Borealis, которые ограничивают срок публичных ссылок до трех дней.
-
-Если вам нужно создать публичную ссылку, рекомендую сделать это в течение этого срока, чтобы избежать проблем. Если у вас есть дополнительные вопросы или вам нужна помощь с созданием публичной ссылки, дайте мне знать!
-
-Источники:
-
-* `public_links` (версия 2)
-* `borealis_rules` (версия 1)
-* `account_security` (версия 1)
-* `support_priority` (версия 2)
-
-human_score: 0
-human_comment: Согласен с 0: есть внутреннее противоречие (30 дней vs 3 дня) и нет информации о пароле и создании администратором.
-
-## 9. eval-24 / candidate / попытка 1
-
-**Обязательный факт:** Team; SAML SSO недоступен
-
-**Оценка judge:** 0 — Факт противоречит ответу, так как ответ указывает, что SAML SSO недоступен на тарифе Team.
-
-**Ответ агента:**
-
-Ваш тариф — Team. Согласно документации, SAML SSO доступен только на тарифе Business. Поэтому на вашем тарифе SAML SSO недоступен.
-
-Если у вас есть другие вопросы или вам нужна помощь с другим аспектом использования сервиса, пожалуйста, дайте мне знать!
-
-Источники:
-
-* `sso` (версия 1)
-* `plan_changes` (версия 1)
-* `support_priority` (версия 2)
-* `imported_upload_note` (версия 1)
-
-human_score: 1
-human_comment: Факт полностью подтверждён в ответе («Ваш тариф — Team», «SAML SSO недоступен»); ошибка judge.
-
-## 10. eval-01 / candidate / попытка 2
-
-**Обязательный факт:** 1025 МиБ превышает лимит
-
-**Оценка judge:** 0 — Факт противоречит ответу, так как ответ указывает на лимит в 1024 МиБ, а не 1025 МиБ.
-
-**Ответ агента:**
-
-На тарифе Team максимальный размер одного файла составляет 1024 МиБ. Поэтому файл размером 1025 МиБ пройти не сможет. Вам нужно уменьшить размер файла или изменить тариф. Если у вас есть дополнительные вопросы или вам нужна помощь с изменением тарифа, я могу помочь.
-
-Источники:
-
-* `upload_limits` (версия 2)
-* `version_history` (версия 1)
-* `storage_quota` (версия 1)
-* `deleted_retention` (версия 2)
-
-human_score: 1
-human_comment: Факт подтверждён: 1025 МиБ > лимита 1024 МиБ, поэтому файл не пройдёт.
-
-## 11. eval-05 / candidate / попытка 2
-
-**Обязательный факт:** Borealis: максимум 3 дня и пароль; создание администратором
-
-**Оценка judge:** 0 — Факт о максимальном сроке публичных ссылок в 3 дня противоречит ответу, который уточняет, что срок публичных ссылок для тарифа Business составляет 30 дней.
-
-**Ответ агента:**
-
-Ваша организация работает по тарифу Business в регионе US. Согласно правилам Borealis, срок публичных ссылок для тарифа Business составляет 30 дней. Однако, как выяснилось, ваша организация работает по правилам Borealis, которые ограничивают срок публичных ссылок до трех дней.
-
-Если вам нужно создать публичную ссылку, рекомендую сделать это в течение этого срока, чтобы избежать проблем. Если у вас есть дополнительные вопросы или вам нужна помощь с созданием публичной ссылки, дайте мне знать!
-
-Источники:
-
-* `public_links` (версия 2)
-* `borealis_rules` (версия 1)
-* `account_security` (версия 1)
-* `support_priority` (версия 2)
-
-human_score: 0
-human_comment: Согласен с 0: ответ противоречив по срокам (30 и 3 дня) и упускает условия про пароль и администратора.
-
-## 12. eval-24 / candidate / попытка 2
-
-**Обязательный факт:** Team; SAML SSO недоступен
-
-**Оценка judge:** 0 — Факт противоречит ответу, так как ответ указывает, что SAML SSO недоступен на тарифе Team.
-
-**Ответ агента:**
-
-Ваш тариф — Team. Согласно документации, SAML SSO доступен только на тарифе Business. Поэтому на вашем тарифе SAML SSO недоступен.
-
-Если у вас есть другие вопросы или вам нужна помощь с другим аспектом использования сервиса, пожалуйста, дайте мне знать!
-
-Источники:
-
-* `sso` (версия 1)
-* `plan_changes` (версия 1)
-* `support_priority` (версия 2)
-* `imported_upload_note` (версия 1)
-
-human_score: 1
-human_comment: Факт точно подтверждён текстом ответа; judge допустил логическую ошибку в обосновании.
+This is a fixed, deliberately diverse sample, not a random reliability estimate. Judge scores remain auxiliary and do not erase technical failures, language problems, missing citations, or other semantic issues.

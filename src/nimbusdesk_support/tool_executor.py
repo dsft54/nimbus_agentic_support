@@ -8,6 +8,7 @@ from collections.abc import Awaitable, Callable
 
 from nimbusdesk_support.agent_tools import (
     EmptyToolArguments,
+    KnowledgeSearchArguments,
     ServiceStatusArguments,
     TicketArguments,
 )
@@ -21,16 +22,21 @@ ProposalHandler = Callable[
     Awaitable[dict[str, object]],
 ]
 
+KnowledgeHandler = Callable[[str], Awaitable[dict[str, object]]]
+
+
 class ToolExecutor:
     def __init__(
         self,
         client: httpx.AsyncClient,
         bearer_token: str,
         proposal_handler: ProposalHandler | None = None,
+        knowledge_handler: KnowledgeHandler | None = None,
     ) -> None:
         self.client = client
         self.headers = {"Authorization": f"Bearer {bearer_token}"}
         self.proposal_handler = proposal_handler
+        self.knowledge_handler = knowledge_handler
 
     async def execute(
         self,
@@ -46,6 +52,7 @@ class ToolExecutor:
             )
 
             if name not in {
+                "search_knowledge",
                 "get_account",
                 "get_service_status",
                 "get_ticket",
@@ -78,6 +85,24 @@ class ToolExecutor:
                         span,
                         started,
                         proposal_result,
+                    )
+                if name == "search_knowledge":
+                    validated_search = KnowledgeSearchArguments.model_validate(
+                        arguments
+                    )
+                    if self.knowledge_handler is None:
+                        return self.finish_span(
+                            span,
+                            started,
+                            {"error": "knowledge_search_unavailable"},
+                        )
+                    search_result = await self.knowledge_handler(
+                        validated_search.query
+                    )
+                    return self.finish_span(
+                        span,
+                        started,
+                        search_result,
                     )
                 if name == "get_account":
                     EmptyToolArguments.model_validate(arguments)

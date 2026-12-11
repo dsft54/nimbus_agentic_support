@@ -18,6 +18,7 @@ tracer = trace.get_tracer(__name__)
 
 async def with_llm_retries(
     operation: Callable[[], Awaitable[T]],
+    metrics: dict[str, int] | None = None,
 ) -> T:
     settings = get_settings()
 
@@ -37,6 +38,9 @@ async def with_llm_retries(
             if attempt >= settings.llm_max_retries:
                 raise
             reason = f"http_{error.status_code}"
+
+        if metrics is not None:
+            metrics["llm_retries"] = metrics.get("llm_retries", 0) + 1
 
         delay = min(
             settings.llm_retry_max_seconds,

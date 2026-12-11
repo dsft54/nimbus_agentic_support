@@ -168,3 +168,54 @@ async def test_service_status_automatically_includes_account() -> None:
     assert '"account"' in messages[-1]["content"]
     assert '"service_status"' in messages[-1]["content"]
     assert "INC-17" in messages[-1]["content"]
+
+
+@pytest.mark.asyncio
+async def test_step_budget_is_an_explicit_limit() -> None:
+    client = make_client([response_with_tool_call()])
+    executor = MagicMock()
+    executor.execute = AsyncMock(return_value={"plan": "Team"})
+
+    with pytest.raises(AgentLimitExceeded, match="step budget"):
+        await run_agent_steps(
+            [{"role": "user", "content": "Test"}],
+            executor,
+            {},
+            max_steps=1,
+            client=client,
+        )
+
+
+@pytest.mark.asyncio
+async def test_ticket_read_forces_ticket_tool() -> None:
+    client = make_client(
+        [
+            response_with_tool_call(
+                name="get_ticket",
+                arguments='{"ticket_id":"T101"}',
+            ),
+            response_without_tools(),
+        ]
+    )
+    executor = MagicMock()
+    executor.execute = AsyncMock(
+        return_value={"ticket_id": "T101", "status": "in_progress"}
+    )
+
+    await run_agent_steps(
+        [{"role": "user", "content": "Покажи статус T101"}],
+        executor,
+        {},
+        client=client,
+        force_get_ticket=True,
+    )
+
+    first_call = client.chat.completions.create.await_args_list[0]
+    assert first_call.kwargs["tool_choice"] == {
+        "type": "function",
+        "function": {"name": "get_ticket"},
+    }
+    executor.execute.assert_awaited_once_with(
+        "get_ticket",
+        '{"ticket_id":"T101"}',
+    )

@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "conversation_id": "Cd0643d952157494e8f9ec1add7b1a341",
+  "request_id": "Rfa7ebc59b4c444a69817dfb0483739ea",
+  "answer": "Да, можно загрузить 800 МиБ на тарифе Team. Максимальный лимит для Team составляет 1024 МиБ, поэтому 800 МиБ в рамках этого лимита будут успешно загружены.\n\nИсточники:\n- `upload_limits` (версия 2)",
+  "first_confirm_status": 503,
+  "retry_confirm_status": 200,
+  "ticket_id": "T6956634e22274e1699fa8b5bb4278e3d",
+  "idempotency_key": "recovery-30e219b461ce49338fec063d243d3eb6",
+  "tickets_before_seed": 4,
+  "tickets_after_seed": 4,
+  "messages_before_restart": 2,
+  "messages_after_restart": 2,
+  "tickets_before_restart": 4,
+  "tickets_after_restart": 4,
+  "running_project_containers_after_down": [],
+  "volumes_preserved": [
+    "nimbusdesk_postgres_data",
+    "nimbusdesk_huggingface_cache"
+  ],
+  "first_trace": {
+    "status": "passed",
+    "trace_id": "973db15971a09a9235ad39d8d770160f",
+    "spans": 23,
+    "required_spans": [
+      "POST /v1/proposals/{proposal_id}/confirm",
+      "POST /v1/tickets"
+    ],
+    "output": "artifacts/traces/lost-write-first.json"
+  },
+  "retry_trace": {
+    "status": "passed",
+    "trace_id": "96e6486450c396a281cb1981d146105c",
+    "spans": 22,
+    "required_spans": [
+      "POST /v1/proposals/{proposal_id}/confirm",
+      "POST /v1/tickets"
+    ],
+    "output": "artifacts/traces/lost-write-retry.json"
+  }
+}

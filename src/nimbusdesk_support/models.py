@@ -347,6 +347,7 @@ class SupportRequest(Base):
     )
     trace_id: Mapped[str | None] = mapped_column(String(32))
     llm_calls: Mapped[int] = mapped_column(Integer, default=0)
+    llm_retries: Mapped[int] = mapped_column(Integer, default=0)
     tool_calls: Mapped[int] = mapped_column(Integer, default=0)
     input_tokens: Mapped[int] = mapped_column(Integer, default=0)
     output_tokens: Mapped[int] = mapped_column(Integer, default=0)

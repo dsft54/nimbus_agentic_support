@@ -34,10 +34,12 @@ async def test_429_is_retried(
             raise status_error(429)
         return "ok"
 
-    result = await llm_retry.with_llm_retries(operation)
+    metrics = {}
+    result = await llm_retry.with_llm_retries(operation, metrics=metrics)
 
     assert result == "ok"
     assert calls == 2
+    assert metrics["llm_retries"] == 1
     sleep.assert_awaited_once()
 
 

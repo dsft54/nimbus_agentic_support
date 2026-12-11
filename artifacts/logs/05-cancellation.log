@@ -1,0 +1,17 @@
+uv run python -m scripts.check_cancellation
+{
+  "status": "passed",
+  "request_id": "Rd04bbe69dd274d669ee0334914721a96",
+  "state": "cancelled",
+  "error_code": "client_disconnected",
+  "trace": {
+    "status": "passed",
+    "trace_id": "07299488220f77a3dcf56429d146b070",
+    "spans": 32,
+    "required_spans": [
+      "chat.request",
+      "llm.chat"
+    ],
+    "output": "artifacts/traces/cancelled.json"
+  }
+}

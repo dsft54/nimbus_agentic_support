@@ -1,25 +1,25 @@
 {
   "status": "passed",
-  "conversation_id": "Ce80ffb28e2314a49a13d8f99f8a0bdcb",
+  "conversation_id": "Cf1774bca5ceb4de39e54a1db7c4d647a",
   "messages_preserved": 4,
   "baseline_first": {
-    "request_id": "Rf0625afd0715463f8158dc7e45d22217",
-    "answer": "Да, на тарифе Team максимальный размер загружаемого файла составляет 1024 МиБ, так что 800 МиБ вполне подходит под эти ограничения. Если у вас возникнут проблемы с загрузкой, пожалуйста, укажите более подробную информацию о проблеме, и я помогу вам решить её.\n\nИсточники:\n- `upload_limits` (версия 2)\n- `storage_quota` (версия 1)\n- `public_links` (версия 2)\n- `deleted_retention` (версия 2)",
+    "request_id": "R1d924723e0b14555abdc5722a157e36d",
+    "answer": "Да, можно загрузить 800 МиБ на тарифе Team. Максимальный лимит для Team составляет 1024 МиБ, поэтому 800 МиБ в рамках этого лимита будут успешно загружены.\n\nИсточники:\n- `upload_limits` (версия 2)",
     "state": "completed",
     "config_version": "baseline",
-    "trace_id": "a9706e6757b9b946f651ff1c49b0b40c",
+    "trace_id": "db8c4921999e0899abcd95693f99b0f7",
     "replay": false
   },
   "candidate_second": {
-    "request_id": "R7772d1140a034693921838eef50a8cf9",
-    "answer": "Ваш текущий тариф — Team. Организация находится в регионе eu. Использовано хранилище: 480 ГиБ из лимита 500 ГиБ.\n\nЕсли у вас возникнут вопросы или потребуется изменение тарифа, пожалуйста, дайте знать!\n\nИсточники:\n- `plan_changes` (версия 1)\n- `support_priority` (версия 2)\n- `upload_limits` (версия 2)\n- `aurora_rules` (версия 1)",
+    "request_id": "Rc16293472ec1454d84217a8487c80ac2",
+    "answer": "Для проверки текущего тарифа нужно использовать инструмент `get_account`. Однако, на основе имеющихся документов, можно сказать, что ваш тариф является Team, так как вы можете загружать файлы до 1024 МиБ.\n\nЕсли вам нужна точная информация о вашем тарифе, пожалуйста, используйте инструмент `get_account`.\n\nИсточники:\n- `upload_limits` (версия 2)\n- `plan_changes` (версия 1)\n\nИсточники:\n- `plan_changes` (версия 1)\n- `upload_limits` (версия 2)",
     "state": "completed",
     "config_version": "candidate",
-    "trace_id": "662689f36156b2c10bc3479e4da4a6c2",
+    "trace_id": "0ce29ae01f7048a93d5f98dc30902d49",
     "replay": false
   },
   "rollback_replays": [
-    "Rf0625afd0715463f8158dc7e45d22217",
-    "R7772d1140a034693921838eef50a8cf9"
+    "R1d924723e0b14555abdc5722a157e36d",
+    "Rc16293472ec1454d84217a8487c80ac2"
   ]
 }

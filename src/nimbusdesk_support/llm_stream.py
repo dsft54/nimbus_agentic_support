@@ -1,3 +1,5 @@
+import json
+import re
 import time
 from collections.abc import AsyncIterator
 from contextlib import contextmanager
@@ -12,6 +14,23 @@ from nimbusdesk_support.llm_retry import with_llm_retries
 
 
 tracer = trace.get_tracer(__name__)
+
+
+def safe_context_snapshot(
+    messages: list[ChatCompletionMessageParam],
+) -> str:
+    serialized = json.dumps(messages, ensure_ascii=False, default=str)
+    serialized = re.sub(
+        r"(?i)bearer\s+[A-Za-z0-9._~-]+",
+        "Bearer [REDACTED]",
+        serialized,
+    )
+    serialized = re.sub(
+        r"sk-[A-Za-z0-9_-]{8,}",
+        "[REDACTED_API_KEY]",
+        serialized,
+    )
+    return serialized[:16_000]
 
 
 @contextmanager
@@ -44,6 +63,8 @@ async def stream_chat_completion(
                 "nimbusdesk.llm.max_output_tokens": (
                     settings.llm_max_output_tokens
                 ),
+                "nimbusdesk.llm.cost_status": "local_not_metered",
+                "nimbusdesk.llm.context": safe_context_snapshot(messages),
             }
         )
 
@@ -56,7 +77,8 @@ async def stream_chat_completion(
                     max_tokens=settings.llm_max_output_tokens,
                     stream=True,
                     stream_options={"include_usage": True},
-                )
+                ),
+                metrics=metrics,
             )
 
             async for chunk in stream:

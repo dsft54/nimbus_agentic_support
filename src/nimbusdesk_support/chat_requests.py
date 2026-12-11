@@ -133,6 +133,7 @@ async def prepare_request(
         existing.error_code = None
         existing.trace_id = None
         existing.llm_calls = 0
+        existing.llm_retries = 0
         existing.tool_calls = 0
         existing.input_tokens = 0
         existing.output_tokens = 0

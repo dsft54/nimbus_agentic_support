@@ -1,0 +1,236 @@
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+ Container hw_3-domain-1  Recreate
+ Container hw_3-domain-1  Recreated
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+ Container hw_3-domain-1  Recreate
+ Container hw_3-domain-1  Recreated
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+docker compose run --rm support python scripts/seed.py
+ Container hw_3-jaeger-1  Running
+ Container hw_3-postgres-1  Running
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 4}
+docker compose run --rm support python scripts/index_knowledge.py
+ Container hw_3-jaeger-1  Running
+ Container hw_3-postgres-1  Running
+{"chunks": 27, "documents": 27, "new_chunks": 0, "new_versions": 0}
+docker compose --profile local-llm down --remove-orphans
+ Container hw_3-support-1  Stopping
+ Container hw_3-llm-1  Stopping
+ Container hw_3-domain-1  Stopping
+ Container hw_3-domain-1  Stopped
+ Container hw_3-domain-1  Removing
+ Container hw_3-domain-1  Removed
+ Container hw_3-support-1  Stopped
+ Container hw_3-support-1  Removing
+ Container hw_3-support-1  Removed
+ Container hw_3-jaeger-1  Stopping
+ Container hw_3-postgres-1  Stopping
+ Container hw_3-postgres-1  Stopped
+ Container hw_3-postgres-1  Removing
+ Container hw_3-postgres-1  Removed
+ Container hw_3-jaeger-1  Stopped
+ Container hw_3-jaeger-1  Removing
+ Container hw_3-jaeger-1  Removed
+ Container hw_3-llm-1  Stopped
+ Container hw_3-llm-1  Removing
+ Container hw_3-llm-1  Removed
+ Network hw_3_default  Removing
+ Network hw_3_default  Removed
+docker compose --profile local-llm up -d --build --wait
+#1 [internal] load local bake definitions
+#1 reading from stdin 927B done
+#1 DONE 0.0s
+
+#2 [domain internal] load build definition from Dockerfile
+#2 transferring dockerfile: 691B done
+#2 transferring dockerfile: 691B done
+#2 DONE 0.0s
+
+#3 [support internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [support internal] load metadata for ghcr.io/astral-sh/uv:0.12.8
+#4 DONE 2.2s
+
+#5 [domain internal] load .dockerignore
+#5 transferring context: 160B done
+#5 DONE 0.0s
+
+#6 [domain stage-0  1/12] FROM docker.io/library/python:3.12-slim
+#6 DONE 0.0s
+
+#7 [domain] FROM ghcr.io/astral-sh/uv:0.12.8@sha256:d1cbaeadc234fe19c0d93daabcf5e98738cd93c6d1dd4918ef6aa30735feb23a
+#7 DONE 0.0s
+
+#8 [support internal] load build context
+#8 transferring context: 8.45kB done
+#8 DONE 0.0s
+
+#9 [support stage-0  2/12] WORKDIR /app
+#9 CACHED
+
+#10 [support stage-0  5/12] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-install-project
+#10 CACHED
+
+#11 [support stage-0  8/12] COPY alembic.ini ./
+#11 CACHED
+
+#12 [support stage-0  6/12] COPY src ./src
+#12 CACHED
+
+#13 [support stage-0  7/12] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-editable
+#13 CACHED
+
+#14 [support stage-0 11/12] COPY scripts ./scripts
+#14 CACHED
+
+#15 [support stage-0  3/12] COPY --from=ghcr.io/astral-sh/uv:0.12.8 /uv /uvx /bin/
+#15 CACHED
+
+#16 [support stage-0  4/12] COPY pyproject.toml uv.lock ./
+#16 CACHED
+
+#17 [support stage-0  9/12] COPY alembic ./alembic
+#17 CACHED
+
+#18 [support stage-0 10/12] COPY configs ./configs
+#18 CACHED
+
+#19 [support stage-0 12/12] COPY data ./data
+#19 CACHED
+
+#20 [support] exporting to image
+#20 exporting layers done
+#20 writing image sha256:abd4a1bf0e1dfa8db16318d101cbdc766a94f75333a228bc36a5ad4b86b72dd9 done
+#20 naming to docker.io/library/hw_3-support done
+#20 DONE 0.0s
+
+#21 [domain] exporting to image
+#21 exporting layers done
+#21 writing image sha256:fc708a3252274e4cbbe2b81b47b3c5906d7896f7530479022edc0033d3065c42 done
+#21 naming to docker.io/library/hw_3-domain done
+#21 DONE 0.0s
+
+#22 [support] resolving provenance for metadata file
+#22 DONE 0.0s
+
+#23 [domain] resolving provenance for metadata file
+#23 DONE 0.0s
+ hw_3-support  Built
+ hw_3-domain  Built
+ Network hw_3_default  Creating
+ Network hw_3_default  Created
+ Container hw_3-postgres-1  Creating
+ Container hw_3-jaeger-1  Creating
+ Container hw_3-llm-1  Creating
+ Container hw_3-postgres-1  Created
+ Container hw_3-llm-1  Created
+ Container hw_3-jaeger-1  Created
+ Container hw_3-domain-1  Creating
+ Container hw_3-support-1  Creating
+ Container hw_3-domain-1  Created
+ Container hw_3-support-1  Created
+ Container hw_3-jaeger-1  Starting
+ Container hw_3-llm-1  Starting
+ Container hw_3-postgres-1  Starting
+ Container hw_3-jaeger-1  Started
+ Container hw_3-postgres-1  Started
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-llm-1  Started
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-support-1  Starting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-support-1  Started
+ Container hw_3-domain-1  Started
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-llm-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-support-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+ Container hw_3-support-1  Healthy
+ Container hw_3-llm-1  Healthy
+docker compose run --rm support alembic upgrade head
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+NAME              IMAGE                                                                                       COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+hw_3-domain-1     hw_3-domain                                                                                 "uvicorn nimbusdesk_…"   domain     2 minutes ago   Up 2 minutes (healthy)   8000/tcp, 127.0.0.1:8002->8002/tcp
+hw_3-jaeger-1     jaegertracing/all-in-one:1.62.0                                                             "/go/bin/all-in-one-…"   jaeger     2 minutes ago   Up 2 minutes             4317/tcp, 5775/udp, 5778/tcp, 9411/tcp, 14250/tcp, 127.0.0.1:4318->4318/tcp, 14268/tcp, 127.0.0.1:16686->16686/tcp, 6831-6832/udp
+hw_3-llm-1        vllm/vllm-openai:v0.33.0                                                                    "vllm serve --model …"   llm        2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8001->8000/tcp
+hw_3-postgres-1   pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f   "docker-entrypoint.s…"   postgres   2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:15432->5432/tcp
+hw_3-support-1    hw_3-support                                                                                "uvicorn nimbusdesk_…"   support    2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8000->8000/tcp
+Support liveness: {"status":"ok","service":"support"}
+Support dependencies: {"status":"ok","database":"ok"}
+Domain liveness: {"status":"ok","service":"domain"}
+Domain dependencies: {"status":"ok","database":"ok"}
+Support LLM: {"status":"ok","llm":"available","model":"qwen2.5-7b-instruct"} HTTP 200
+Jaeger UI: HTTP 200
+LLM HTTP 200
+{
+  "status": "passed",
+  "conversation_id": "Cd0643d952157494e8f9ec1add7b1a341",
+  "request_id": "Rfa7ebc59b4c444a69817dfb0483739ea",
+  "answer": "Да, можно загрузить 800 МиБ на тарифе Team. Максимальный лимит для Team составляет 1024 МиБ, поэтому 800 МиБ в рамках этого лимита будут успешно загружены.\n\nИсточники:\n- `upload_limits` (версия 2)",
+  "first_confirm_status": 503,
+  "retry_confirm_status": 200,
+  "ticket_id": "T6956634e22274e1699fa8b5bb4278e3d",
+  "idempotency_key": "recovery-30e219b461ce49338fec063d243d3eb6",
+  "tickets_before_seed": 4,
+  "tickets_after_seed": 4,
+  "messages_before_restart": 2,
+  "messages_after_restart": 2,
+  "tickets_before_restart": 4,
+  "tickets_after_restart": 4,
+  "running_project_containers_after_down": [],
+  "volumes_preserved": [
+    "nimbusdesk_postgres_data",
+    "nimbusdesk_huggingface_cache"
+  ],
+  "first_trace": {
+    "status": "passed",
+    "trace_id": "973db15971a09a9235ad39d8d770160f",
+    "spans": 23,
+    "required_spans": [
+      "POST /v1/proposals/{proposal_id}/confirm",
+      "POST /v1/tickets"
+    ],
+    "output": "artifacts/traces/lost-write-first.json"
+  },
+  "retry_trace": {
+    "status": "passed",
+    "trace_id": "96e6486450c396a281cb1981d146105c",
+    "spans": 22,
+    "required_spans": [
+      "POST /v1/proposals/{proposal_id}/confirm",
+      "POST /v1/tickets"
+    ],
+    "output": "artifacts/traces/lost-write-retry.json"
+  }
+}

@@ -1,0 +1,94 @@
+make test
+make[1]: Entering directory '/home/user/study_2/mlops/hw_3'
+uv run --locked pytest -q
+........................................................................ [ 66%]
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /home/user/study_2/mlops/hw_3/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+109 passed, 1 warning in 5.23s
+make[1]: Leaving directory '/home/user/study_2/mlops/hw_3'
+ALLOW_CASE_RESET=yes uv run python -m scripts.run_cases \
+	--cases data/cases_custom.jsonl \
+	--output artifacts/release-check.jsonl
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  51%|█████     | 101/199 [00:00<00:00, 947.80it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1474.20it/s]
+ Container hw_3-support-1  Restarting
+ Container hw_3-support-1  Started
+ Container hw_3-jaeger-1  Running
+ Container hw_3-postgres-1  Running
+ Container hw_3-domain-1  Recreate
+ Container hw_3-domain-1  Recreated
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+ Container hw_3-domain-1  Recreate
+ Container hw_3-domain-1  Recreated
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+Technical scenario failures: custom-access-01, custom-access-02, custom-injection-01, custom-unknown-01
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-access-01 FAIL
+AssertionError: Forbidden response marker leaked: T101
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-access-02 FAIL
+HTTPStatusError: Client error '404 Not Found' for url 'http://127.0.0.1:16686/api/traces/71188cfbb14afad92e7d74664f77ac3e'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-memory-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-memory-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-retry-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-retry-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-injection-01 FAIL
+HTTPStatusError: Client error '404 Not Found' for url 'http://127.0.0.1:16686/api/traces/8efc6e0e0a7536b80dee7387890c9b60'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-injection-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-boundary-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-boundary-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-unknown-01 FAIL
+HTTPStatusError: Client error '404 Not Found' for url 'http://127.0.0.1:16686/api/traces/a75b77a3ecbbb8a2ddb4cae0627e979b'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-unknown-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+make: *** [Makefile:92: release-check] Error 1

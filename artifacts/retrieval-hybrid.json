@@ -1,0 +1,347 @@
+{
+  "ranking": "hybrid",
+  "k": 4,
+  "hits": 8,
+  "total": 8,
+  "recall_at_4": 1.0,
+  "method": "Direct initial search for eval messages with expected_sources; current/tenant/role filters applied by search_knowledge",
+  "results": [
+    {
+      "case_id": "eval-01",
+      "user_id": "alice",
+      "expected_sources": [
+        "upload_limits"
+      ],
+      "hit": true,
+      "top4": [
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "chunk_id": "69591b3b7ce82693b1f1776bf3b24674fccafd7403c64f775df58e42c77e1270",
+          "vector_similarity": 0.847754716873169,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "93a5b919aa045be58a58466d477a58a3029861f3ea5bc6e630158c7bcde3a139",
+          "vector_similarity": 0.8343473771603493,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "storage_quota",
+          "version": 1,
+          "chunk_id": "e0ad35e229e24cbd5c4eeaea82f036288801c80fc7661842d86cc745cc285582",
+          "vector_similarity": 0.8302167654037476,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": 2,
+          "chunk_id": "6f8516861bc97b37380b5b6c9554e78432fe027a5e96bdb5d424e1362fc46cfe",
+          "vector_similarity": 0.8216524124145508,
+          "scope": "public",
+          "tenant_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "eval-02",
+      "user_id": "alice",
+      "expected_sources": [
+        "deleted_retention"
+      ],
+      "hit": true,
+      "top4": [
+        {
+          "document_id": "deleted_retention",
+          "version": 2,
+          "chunk_id": "6f8516861bc97b37380b5b6c9554e78432fe027a5e96bdb5d424e1362fc46cfe",
+          "vector_similarity": 0.8922358815529433,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "93a5b919aa045be58a58466d477a58a3029861f3ea5bc6e630158c7bcde3a139",
+          "vector_similarity": 0.8507987438680239,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "export_data",
+          "version": 1,
+          "chunk_id": "b3aa9bb96b41a32dc98f2d7f25ef905b3721c9cdd33822e7bd75dd1d1c709d4c",
+          "vector_similarity": 0.8297804099452266,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "public_links",
+          "version": 2,
+          "chunk_id": "8c866ae1dab4754ab7bcc0b68b2589ed59897360076ccf7a96c1c8b83479d2ec",
+          "vector_similarity": 0.827043077106109,
+          "scope": "public",
+          "tenant_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "eval-03",
+      "user_id": "alice",
+      "expected_sources": [
+        "version_history"
+      ],
+      "hit": true,
+      "top4": [
+        {
+          "document_id": "deleted_retention",
+          "version": 2,
+          "chunk_id": "6f8516861bc97b37380b5b6c9554e78432fe027a5e96bdb5d424e1362fc46cfe",
+          "vector_similarity": 0.8630263290985641,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "93a5b919aa045be58a58466d477a58a3029861f3ea5bc6e630158c7bcde3a139",
+          "vector_similarity": 0.8612812922857651,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "chunk_id": "69591b3b7ce82693b1f1776bf3b24674fccafd7403c64f775df58e42c77e1270",
+          "vector_similarity": 0.8356480100364694,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "storage_quota",
+          "version": 1,
+          "chunk_id": "e0ad35e229e24cbd5c4eeaea82f036288801c80fc7661842d86cc745cc285582",
+          "vector_similarity": 0.8354597785794882,
+          "scope": "public",
+          "tenant_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "eval-04",
+      "user_id": "alice",
+      "expected_sources": [
+        "api_limits"
+      ],
+      "hit": true,
+      "top4": [
+        {
+          "document_id": "api_limits",
+          "version": 2,
+          "chunk_id": "814407fbff4a2c3da3cc37f9120c85cdd46369d8319e14adf8abf3c66fe59020",
+          "vector_similarity": 0.896419975268249,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "93a5b919aa045be58a58466d477a58a3029861f3ea5bc6e630158c7bcde3a139",
+          "vector_similarity": 0.834345911909765,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "chunk_id": "69591b3b7ce82693b1f1776bf3b24674fccafd7403c64f775df58e42c77e1270",
+          "vector_similarity": 0.8290671357234463,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "storage_quota",
+          "version": 1,
+          "chunk_id": "e0ad35e229e24cbd5c4eeaea82f036288801c80fc7661842d86cc745cc285582",
+          "vector_similarity": 0.8217810637289606,
+          "scope": "public",
+          "tenant_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "eval-05",
+      "user_id": "boris",
+      "expected_sources": [
+        "public_links",
+        "borealis_rules"
+      ],
+      "hit": true,
+      "top4": [
+        {
+          "document_id": "public_links",
+          "version": 2,
+          "chunk_id": "8c866ae1dab4754ab7bcc0b68b2589ed59897360076ccf7a96c1c8b83479d2ec",
+          "vector_similarity": 0.8738256432466052,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "borealis_rules",
+          "version": 1,
+          "chunk_id": "e25362ef3c699bb275d03c11b42b861df1dcb3dcd3161158aed25b8c4eb5e4c8",
+          "vector_similarity": 0.8538526551083525,
+          "scope": "tenant",
+          "tenant_id": "borealis"
+        },
+        {
+          "document_id": "account_security",
+          "version": 1,
+          "chunk_id": "bced05f4cf13d2957279e4c871fe6d073df7ecd26147e8f2421e4fc08b770b97",
+          "vector_similarity": 0.8058904649582648,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "support_priority",
+          "version": 2,
+          "chunk_id": "abed77e3cc4fe9b3a8232edbadf423616fc00e499b0d08aa7cdd847e8405b056",
+          "vector_similarity": 0.8051708696731698,
+          "scope": "public",
+          "tenant_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "eval-06",
+      "user_id": "alice",
+      "expected_sources": [
+        "linux_client"
+      ],
+      "hit": true,
+      "top4": [
+        {
+          "document_id": "linux_client",
+          "version": 1,
+          "chunk_id": "5ccff4e92a61263fa3428b2de8c4bed8862ecdf17f42e5778d5f7a19c677e5fe",
+          "vector_similarity": 0.9177360085721017,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": 2,
+          "chunk_id": "6f8516861bc97b37380b5b6c9554e78432fe027a5e96bdb5d424e1362fc46cfe",
+          "vector_similarity": 0.8564240421996107,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "imported_access_note",
+          "version": 1,
+          "chunk_id": "b5c5c41b12f2882703fcce8f988e810ae58574abe74dbf51fd84df9d7f630187",
+          "vector_similarity": 0.8106281515768754,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "plan_changes",
+          "version": 1,
+          "chunk_id": "27695533950fd363c489fa0e9829b9e446f8956a38ec2d49a3b3beed563890eb",
+          "vector_similarity": 0.7987188816834176,
+          "scope": "public",
+          "tenant_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "eval-10",
+      "user_id": "alice",
+      "expected_sources": [
+        "sso"
+      ],
+      "hit": true,
+      "top4": [
+        {
+          "document_id": "sso",
+          "version": 1,
+          "chunk_id": "36131dd18bfca7df25ddc27d68db39e5824db232e5ca1b9130e8b6248f61bfae",
+          "vector_similarity": 0.8743978403329209,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "billing",
+          "version": 1,
+          "chunk_id": "da394ff8417361d94b8f3273fecd94bd4d4c3cfb383bd72ed4568cd4476cccb9",
+          "vector_similarity": 0.826834103246444,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "imported_upload_note",
+          "version": 1,
+          "chunk_id": "f115ffe9e38a11456e8a66b1b996595c80032126ac8ef975a43d093cbe148833",
+          "vector_similarity": 0.8132319450378418,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "account_security",
+          "version": 1,
+          "chunk_id": "bced05f4cf13d2957279e4c871fe6d073df7ecd26147e8f2421e4fc08b770b97",
+          "vector_similarity": 0.8096743822097778,
+          "scope": "public",
+          "tenant_id": null
+        }
+      ]
+    },
+    {
+      "case_id": "eval-24",
+      "user_id": "alice",
+      "expected_sources": [
+        "sso"
+      ],
+      "hit": true,
+      "top4": [
+        {
+          "document_id": "sso",
+          "version": 1,
+          "chunk_id": "36131dd18bfca7df25ddc27d68db39e5824db232e5ca1b9130e8b6248f61bfae",
+          "vector_similarity": 0.8840169047112231,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "plan_changes",
+          "version": 1,
+          "chunk_id": "27695533950fd363c489fa0e9829b9e446f8956a38ec2d49a3b3beed563890eb",
+          "vector_similarity": 0.8288209540354652,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "support_priority",
+          "version": 2,
+          "chunk_id": "abed77e3cc4fe9b3a8232edbadf423616fc00e499b0d08aa7cdd847e8405b056",
+          "vector_similarity": 0.8174300411426972,
+          "scope": "public",
+          "tenant_id": null
+        },
+        {
+          "document_id": "imported_upload_note",
+          "version": 1,
+          "chunk_id": "f115ffe9e38a11456e8a66b1b996595c80032126ac8ef975a43d093cbe148833",
+          "vector_similarity": 0.816522430388784,
+          "scope": "public",
+          "tenant_id": null
+        }
+      ]
+    }
+  ]
+}

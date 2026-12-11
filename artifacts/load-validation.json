@@ -1,0 +1,176 @@
+{
+  "baseline-c1": {
+    "summary": {
+      "measured_at": "2026-12-09T15:35:00.442525+00:00",
+      "config": "baseline",
+      "concurrency": 1,
+      "count": 30,
+      "warmup": 3,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "llm_retries": 0,
+      "wall_seconds": 156.98854458201095,
+      "throughput_rps": 0.19109674581592145,
+      "ttft_p50_ms": 2771.306402501068,
+      "ttft_p95_ms": 8002.633007745315,
+      "duration_p50_ms": 4850.018047007325,
+      "duration_p95_ms": 11085.910462095488,
+      "input_tokens": 116151,
+      "output_tokens": 5379,
+      "input_tokens_per_success": 3871.7,
+      "output_tokens_per_success": 179.3,
+      "p95_note": "30 requests is a small sample; p95 is approximate"
+    },
+    "states": {
+      "completed": 30
+    },
+    "raw_rows_validated": 30,
+    "failed_requests": []
+  },
+  "baseline-c4": {
+    "summary": {
+      "measured_at": "2026-12-09T15:36:36.474891+00:00",
+      "config": "baseline",
+      "concurrency": 4,
+      "count": 30,
+      "warmup": 3,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "llm_retries": 0,
+      "wall_seconds": 84.67699991900008,
+      "throughput_rps": 0.3542874691911293,
+      "ttft_p50_ms": 8320.849504998478,
+      "ttft_p95_ms": 13510.970891111348,
+      "duration_p50_ms": 10201.599042506132,
+      "duration_p95_ms": 16610.33350970901,
+      "input_tokens": 116151,
+      "output_tokens": 5379,
+      "input_tokens_per_success": 3871.7,
+      "output_tokens_per_success": 179.3,
+      "p95_note": "30 requests is a small sample; p95 is approximate"
+    },
+    "states": {
+      "completed": 30
+    },
+    "raw_rows_validated": 30,
+    "failed_requests": []
+  },
+  "baseline-c8": {
+    "summary": {
+      "measured_at": "2026-12-09T15:38:11.023076+00:00",
+      "config": "baseline",
+      "concurrency": 8,
+      "count": 30,
+      "warmup": 3,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "llm_retries": 0,
+      "wall_seconds": 84.37663981899095,
+      "throughput_rps": 0.3555486455061202,
+      "ttft_p50_ms": 16856.800273497356,
+      "ttft_p95_ms": 24988.53306085075,
+      "duration_p50_ms": 18203.988371999003,
+      "duration_p95_ms": 28171.118942701287,
+      "input_tokens": 116151,
+      "output_tokens": 5377,
+      "input_tokens_per_success": 3871.7,
+      "output_tokens_per_success": 179.23333333333332,
+      "p95_note": "30 requests is a small sample; p95 is approximate"
+    },
+    "states": {
+      "completed": 30
+    },
+    "raw_rows_validated": 30,
+    "failed_requests": []
+  },
+  "candidate-c1": {
+    "summary": {
+      "measured_at": "2026-12-09T15:41:15.715730+00:00",
+      "config": "candidate",
+      "concurrency": 1,
+      "count": 30,
+      "warmup": 3,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "llm_retries": 0,
+      "wall_seconds": 152.05033692599682,
+      "throughput_rps": 0.19730308137759048,
+      "ttft_p50_ms": 2669.453891503508,
+      "ttft_p95_ms": 7825.347149348089,
+      "duration_p50_ms": 4661.563993999152,
+      "duration_p95_ms": 10676.531171204258,
+      "input_tokens": 116151,
+      "output_tokens": 5379,
+      "input_tokens_per_success": 3871.7,
+      "output_tokens_per_success": 179.3,
+      "p95_note": "30 requests is a small sample; p95 is approximate"
+    },
+    "states": {
+      "completed": 30
+    },
+    "raw_rows_validated": 30,
+    "failed_requests": []
+  },
+  "candidate-c4": {
+    "summary": {
+      "measured_at": "2026-12-09T15:42:54.788940+00:00",
+      "config": "candidate",
+      "concurrency": 4,
+      "count": 30,
+      "warmup": 3,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "llm_retries": 0,
+      "wall_seconds": 88.56607932900079,
+      "throughput_rps": 0.3387301349149432,
+      "ttft_p50_ms": 8497.85817800148,
+      "ttft_p95_ms": 13924.875721900746,
+      "duration_p50_ms": 10583.324957500736,
+      "duration_p95_ms": 17104.852169455255,
+      "input_tokens": 116151,
+      "output_tokens": 5379,
+      "input_tokens_per_success": 3871.7,
+      "output_tokens_per_success": 179.3,
+      "p95_note": "30 requests is a small sample; p95 is approximate"
+    },
+    "states": {
+      "completed": 30
+    },
+    "raw_rows_validated": 30,
+    "failed_requests": []
+  },
+  "candidate-c8": {
+    "summary": {
+      "measured_at": "2026-12-09T15:44:27.219573+00:00",
+      "config": "candidate",
+      "concurrency": 8,
+      "count": 30,
+      "warmup": 3,
+      "success": 30,
+      "errors": 0,
+      "cancelled": 0,
+      "llm_retries": 0,
+      "wall_seconds": 80.97194784600288,
+      "throughput_rps": 0.37049868254442553,
+      "ttft_p50_ms": 16266.796396499558,
+      "ttft_p95_ms": 23936.39389349555,
+      "duration_p50_ms": 17369.929454493104,
+      "duration_p95_ms": 26763.367001000734,
+      "input_tokens": 116151,
+      "output_tokens": 5379,
+      "input_tokens_per_success": 3871.7,
+      "output_tokens_per_success": 179.3,
+      "p95_note": "30 requests is a small sample; p95 is approximate"
+    },
+    "states": {
+      "completed": 30
+    },
+    "raw_rows_validated": 30,
+    "failed_requests": []
+  }
+}

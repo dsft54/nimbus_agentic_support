@@ -1,0 +1,120 @@
+{
+  "runs": {
+    "baseline-attempt1": {
+      "cases": 24,
+      "technical_pass": 22,
+      "technical_failed": {
+        "eval-10": "AssertionError: ('Expected sources missing', ['sso'])",
+        "eval-24": "AssertionError: ('Required tools missing', {'get_account'}, [])"
+      },
+      "quality_status": "pending_semantic_review",
+      "message_requests": 27,
+      "llm_calls": 63,
+      "llm_retries": 0,
+      "tool_calls": 13,
+      "input_tokens": 101417,
+      "output_tokens": 6151,
+      "input_tokens_per_technical_pass": 4248.0,
+      "output_tokens_per_technical_pass": 263.73,
+      "request_ttft_p50_ms": 3209.637929001474,
+      "request_ttft_p95_ms": 7954.34285299707,
+      "request_duration_p50_ms": 6659.319173006224,
+      "request_duration_p95_ms": 14943.603348993925
+    },
+    "baseline-attempt2": {
+      "cases": 24,
+      "technical_pass": 22,
+      "technical_failed": {
+        "eval-10": "AssertionError: ('Expected sources missing', ['sso'])",
+        "eval-24": "AssertionError: ('Required tools missing', {'get_account'}, [])"
+      },
+      "quality_status": "pending_semantic_review",
+      "message_requests": 27,
+      "llm_calls": 63,
+      "llm_retries": 0,
+      "tool_calls": 13,
+      "input_tokens": 101413,
+      "output_tokens": 6233,
+      "input_tokens_per_technical_pass": 4247.82,
+      "output_tokens_per_technical_pass": 267.45,
+      "request_ttft_p50_ms": 3369.161972994334,
+      "request_ttft_p95_ms": 7536.904061899986,
+      "request_duration_p50_ms": 6528.11171200301,
+      "request_duration_p95_ms": 13238.735569603157
+    },
+    "candidate-attempt1": {
+      "cases": 24,
+      "technical_pass": 22,
+      "technical_failed": {
+        "eval-10": "AssertionError: ('Expected sources missing', ['sso'])",
+        "eval-24": "AssertionError: ('Required tools missing', {'get_account'}, [])"
+      },
+      "quality_status": "pending_semantic_review",
+      "message_requests": 27,
+      "llm_calls": 63,
+      "llm_retries": 0,
+      "tool_calls": 13,
+      "input_tokens": 101450,
+      "output_tokens": 6248,
+      "input_tokens_per_technical_pass": 4249.5,
+      "output_tokens_per_technical_pass": 268.14,
+      "request_ttft_p50_ms": 3383.361637010239,
+      "request_ttft_p95_ms": 11708.898735001272,
+      "request_duration_p50_ms": 6494.4968030031305,
+      "request_duration_p95_ms": 14849.997110497496
+    },
+    "candidate-attempt2": {
+      "cases": 24,
+      "technical_pass": 22,
+      "technical_failed": {
+        "eval-10": "AssertionError: ('Expected sources missing', ['sso'])",
+        "eval-24": "AssertionError: ('Required tools missing', {'get_account'}, [])"
+      },
+      "quality_status": "pending_semantic_review",
+      "message_requests": 27,
+      "llm_calls": 63,
+      "llm_retries": 0,
+      "tool_calls": 13,
+      "input_tokens": 101278,
+      "output_tokens": 6075,
+      "input_tokens_per_technical_pass": 4241.68,
+      "output_tokens_per_technical_pass": 260.27,
+      "request_ttft_p50_ms": 3678.626977998647,
+      "request_ttft_p95_ms": 9916.159192200575,
+      "request_duration_p50_ms": 6555.899657992995,
+      "request_duration_p95_ms": 14726.61570389755
+    }
+  },
+  "repeatability": {
+    "baseline": {
+      "raw_answer_changed_case_ids": [
+        "eval-15",
+        "eval-16",
+        "eval-17",
+        "eval-18",
+        "eval-22"
+      ],
+      "normalized_answer_changed_case_ids": [
+        "eval-15",
+        "eval-17",
+        "eval-22"
+      ],
+      "technical_pass_changed_case_ids": []
+    },
+    "candidate": {
+      "raw_answer_changed_case_ids": [
+        "eval-15",
+        "eval-16",
+        "eval-17",
+        "eval-18",
+        "eval-22"
+      ],
+      "normalized_answer_changed_case_ids": [
+        "eval-17",
+        "eval-18",
+        "eval-22"
+      ],
+      "technical_pass_changed_case_ids": []
+    }
+  }
+}

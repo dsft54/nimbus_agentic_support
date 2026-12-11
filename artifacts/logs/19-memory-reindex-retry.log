@@ -1,0 +1,34 @@
+docker compose run --rm support python scripts/reindex_memory.py
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+Could not reach the Hub (Server disconnected without sending a response.). Using cached commit hash for 'intfloat/multilingual-e5-small'.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2619.70it/s]
+Reindexed 1 active memory records
+{
+  "status": "passed",
+  "initial_timeout_cleanup_status": {
+    "reindex_keep": 204,
+    "reindex_delete": 404
+  },
+  "records_after_reindex": [
+    {
+      "memory_key": "reindex_delete",
+      "version": 2,
+      "deleted": true,
+      "indexed": false,
+      "embedding_version": null
+    },
+    {
+      "memory_key": "reindex_keep",
+      "version": 3,
+      "deleted": false,
+      "indexed": true,
+      "embedding_version": 3
+    }
+  ],
+  "search_keys_after_reindex": [
+    "reindex_keep"
+  ],
+  "deleted_memory_restored_to_index": false
+}

@@ -17,6 +17,12 @@ class ServiceStatusArguments(BaseModel):
     service_id: Literal["upload", "auth", "search"]
 
 
+class KnowledgeSearchArguments(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    query: str = Field(min_length=2, max_length=500)
+
+
 class TicketArguments(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -26,6 +32,18 @@ class TicketArguments(BaseModel):
 
 
 TOOL_SCHEMAS: list[ChatCompletionToolParam] = [
+    {
+        "type": "function",
+        "function": {
+            "name": "search_knowledge",
+            "description": (
+                "Найти актуальные доступные фрагменты документации, если "
+                "начального контекста недостаточно. tenant и права доступа "
+                "применяются доверенным кодом, а не аргументами модели."
+            ),
+            "parameters": KnowledgeSearchArguments.model_json_schema(),
+        },
+    },
     {
         "type": "function",
         "function": {

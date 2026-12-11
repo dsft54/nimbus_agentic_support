@@ -27,6 +27,8 @@ async def run_agent_steps(
     max_steps: int = 3,
     max_tool_calls: int = 6,
     force_prepare: bool = False,
+    force_get_ticket: bool = False,
+    prompt_version: str = "support-v1",
 ) -> list[ChatCompletionMessageParam]:
     settings = get_settings()
     active_client = client or get_llm_client()
@@ -41,17 +43,27 @@ async def run_agent_steps(
                 {
                     "nimbusdesk.llm.step": step,
                     "nimbusdesk.llm.model": settings.llm_model,
+                    "nimbusdesk.llm.prompt_version": prompt_version,
+                    "nimbusdesk.llm.temperature": settings.llm_temperature,
+                    "nimbusdesk.llm.max_output_tokens": (
+                        settings.llm_max_output_tokens
+                    ),
+                    "nimbusdesk.llm.cost_status": "local_not_metered",
                     "nimbusdesk.llm.ttft_observable": False,
                 }
             )
-            tool_choice = (
-                {
+            if force_prepare and step == 1:
+                tool_choice = {
                     "type": "function",
                     "function": {"name": "prepare_ticket"},
                 }
-                if force_prepare and step == 1
-                else "auto"
-            )
+            elif force_get_ticket and step == 1:
+                tool_choice = {
+                    "type": "function",
+                    "function": {"name": "get_ticket"},
+                }
+            else:
+                tool_choice = "auto"
             response = await with_llm_retries(
                 lambda: active_client.chat.completions.create(
                     model=settings.llm_model,
@@ -60,7 +72,8 @@ async def run_agent_steps(
                     tool_choice=tool_choice,
                     temperature=settings.llm_temperature,
                     max_tokens=settings.llm_max_output_tokens,
-                )
+                ),
+                metrics=metrics,
             )
 
             if response.usage is not None:
@@ -166,4 +179,4 @@ async def run_agent_steps(
                     )
                 )
 
-    return working_messages
+    raise AgentLimitExceeded("Agent step budget exceeded")

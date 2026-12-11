@@ -6,6 +6,6 @@
   "facts_total": 15,
   "facts_supported": 12,
   "facts_score": 0.8,
-  "judge_input_tokens": 4787,
-  "judge_output_tokens": 697
+  "judge_input_tokens": 4561,
+  "judge_output_tokens": 620
 }

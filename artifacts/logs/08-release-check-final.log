@@ -1,0 +1,107 @@
+make test
+make[1]: Entering directory '/home/user/study_2/mlops/hw_3'
+uv run --locked pytest -q
+........................................................................ [ 63%]
+.........................................                                [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /home/user/study_2/mlops/hw_3/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+113 passed, 1 warning in 4.71s
+make[1]: Leaving directory '/home/user/study_2/mlops/hw_3'
+ALLOW_CASE_RESET=yes uv run python -m scripts.run_cases \
+	--cases data/cases_custom.jsonl \
+	--output artifacts/release-check.jsonl
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2200.02it/s]
+ Container hw_3-support-1  Restarting
+ Container hw_3-support-1  Started
+ Container hw_3-jaeger-1  Running
+ Container hw_3-postgres-1  Running
+ Container hw_3-domain-1  Recreate
+ Container hw_3-domain-1  Recreated
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+ Container hw_3-jaeger-1  Running
+ Container hw_3-postgres-1  Running
+ Container hw_3-domain-1  Recreate
+ Container hw_3-domain-1  Recreated
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-access-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-access-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-memory-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-memory-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-retry-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-retry-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-injection-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-injection-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-boundary-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-boundary-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-unknown-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+custom-unknown-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+make check-document-update
+make[1]: Entering directory '/home/user/study_2/mlops/hw_3'
+uv run python -m scripts.check_document_update
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2189.66it/s]
+{"chunks": 28, "documents": 28, "new_chunks": 1, "new_versions": 1}
+{"chunks": 29, "documents": 29, "new_chunks": 1, "new_versions": 1}
+{"chunks": 29, "documents": 29, "new_chunks": 0, "new_versions": 0}
+{
+  "status": "passed",
+  "measured_at": "2026-12-09T14:30:06.371857+00:00",
+  "document_id": "demo_document_update",
+  "versions_before": [
+    1
+  ],
+  "versions_after": [
+    2
+  ],
+  "chunks_after_update": 2,
+  "chunks_after_reindex": 2,
+  "source_corpus_modified": false
+}
+make[1]: Leaving directory '/home/user/study_2/mlops/hw_3'

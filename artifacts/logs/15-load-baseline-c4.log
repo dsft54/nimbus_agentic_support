@@ -1,0 +1,136 @@
+make up-llm CONFIG=baseline
+make[1]: Entering directory '/home/user/study_2/mlops/hw_3'
+docker compose --profile local-llm up -d --build --wait
+#1 [internal] load local bake definitions
+#1 reading from stdin 927B done
+#1 DONE 0.0s
+
+#2 [domain internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B
+#2 transferring dockerfile: 691B done
+#2 DONE 0.0s
+
+#3 [support internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [support internal] load metadata for ghcr.io/astral-sh/uv:0.12.8
+#4 DONE 1.2s
+
+#5 [support internal] load .dockerignore
+#5 transferring context: 160B done
+#5 DONE 0.0s
+
+#6 [support] FROM ghcr.io/astral-sh/uv:0.12.8@sha256:d1cbaeadc234fe19c0d93daabcf5e98738cd93c6d1dd4918ef6aa30735feb23a
+#6 DONE 0.0s
+
+#7 [support stage-0  1/12] FROM docker.io/library/python:3.12-slim
+#7 DONE 0.0s
+
+#8 [support internal] load build context
+#8 transferring context: 8.45kB done
+#8 DONE 0.0s
+
+#9 [support stage-0  3/12] COPY --from=ghcr.io/astral-sh/uv:0.12.8 /uv /uvx /bin/
+#9 CACHED
+
+#10 [support stage-0  6/12] COPY src ./src
+#10 CACHED
+
+#11 [support stage-0 11/12] COPY scripts ./scripts
+#11 CACHED
+
+#12 [support stage-0  8/12] COPY alembic.ini ./
+#12 CACHED
+
+#13 [support stage-0  5/12] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-install-project
+#13 CACHED
+
+#14 [support stage-0  9/12] COPY alembic ./alembic
+#14 CACHED
+
+#15 [support stage-0  7/12] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-editable
+#15 CACHED
+
+#16 [support stage-0  2/12] WORKDIR /app
+#16 CACHED
+
+#17 [support stage-0  4/12] COPY pyproject.toml uv.lock ./
+#17 CACHED
+
+#18 [support stage-0 10/12] COPY configs ./configs
+#18 CACHED
+
+#19 [support stage-0 12/12] COPY data ./data
+#19 CACHED
+
+#20 [support] exporting to image
+#20 exporting layers done
+#20 writing image sha256:236926fe6fb5d0f159366fc5152c67a2df795a31e0c9fffa7ed154ccf2399d1b done
+#20 naming to docker.io/library/hw_3-support done
+#20 DONE 0.0s
+
+#21 [domain] exporting to image
+#21 exporting layers done
+#21 writing image sha256:760b8f9f147f4696f8058220cda4868168d5a265f7e6e20f2f5ffe5de80a9522 done
+#21 naming to docker.io/library/hw_3-domain done
+#21 DONE 0.0s
+
+#22 [support] resolving provenance for metadata file
+#22 DONE 0.0s
+
+#23 [domain] resolving provenance for metadata file
+#23 DONE 0.0s
+ hw_3-domain  Built
+ hw_3-support  Built
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+ Container hw_3-support-1  Running
+ Container hw_3-domain-1  Running
+ Container hw_3-llm-1  Running
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-llm-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-support-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-support-1  Healthy
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-llm-1  Healthy
+ Container hw_3-domain-1  Healthy
+ Container hw_3-postgres-1  Healthy
+docker compose run --rm support alembic upgrade head
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+make[1]: Leaving directory '/home/user/study_2/mlops/hw_3'
+uv run python -m scripts.load_test \
+	--concurrency 4 \
+	--count 30 \
+	--warmup 3 \
+	--output-prefix artifacts/load-baseline-c4
+{
+  "measured_at": "2026-12-09T15:36:36.474891+00:00",
+  "config": "baseline",
+  "concurrency": 4,
+  "count": 30,
+  "warmup": 3,
+  "success": 30,
+  "errors": 0,
+  "cancelled": 0,
+  "llm_retries": 0,
+  "wall_seconds": 84.67699991900008,
+  "throughput_rps": 0.3542874691911293,
+  "ttft_p50_ms": 8320.849504998478,
+  "ttft_p95_ms": 13510.970891111348,
+  "duration_p50_ms": 10201.599042506132,
+  "duration_p95_ms": 16610.33350970901,
+  "input_tokens": 116151,
+  "output_tokens": 5379,
+  "input_tokens_per_success": 3871.7,
+  "output_tokens_per_success": 179.3,
+  "p95_note": "30 requests is a small sample; p95 is approximate"
+}

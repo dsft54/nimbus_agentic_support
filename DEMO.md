@@ -69,7 +69,11 @@ ALLOW_CASE_RESET=yes uv run python -m scripts.run_cases \
 
 ## 7. Обновление документа
 
-Используется эксперимент из истории работы с `upload_limits` версии 3 на копии corpus. Исходный `data/knowledge.jsonl` не меняется; после эксперимента версия 2 остаётся актуальной.
+```bash
+make check-document-update
+```
+
+Скрипт создаёт отдельный `demo_document_update` во временной копии corpus, проверяет retrieval v1, затем переводит v1 в `obsolete` и проверяет, что найдена только v2. Повторная индексация не должна менять число chunks. Результат: `artifacts/document-update-check.json`. Исходный `data/knowledge.jsonl` не меняется, а демонстрационный документ удаляется в `finally`.
 
 ## 8. Сравнение конфигураций и откат
 
@@ -78,3 +82,24 @@ uv run python -m scripts.check_rollback
 ```
 
 Ожидается `status: passed`, `messages_preserved: 4`, replay старых ответов и `config_version: candidate` только для запроса, сделанного в candidate-режиме.
+
+## 9. Обрыв потока клиентом
+
+```bash
+make check-cancellation
+```
+
+Скрипт создаёт отдельный диалог, закрывает SSE после первого непустого `delta`, ждёт `cancelled/client_disconnected` и экспортирует trace только после появления `chat.request` и `llm.chat`. Доказательства: `artifacts/cancel-check.json` и `artifacts/traces/cancelled.json`. Удаляются только данные созданного скриптом диалога.
+
+## 10. Экспорт выбранной трассы
+
+```bash
+uv run python -m scripts.export_trace \
+  --request-id REQUEST_ID \
+  --expected-state completed \
+  --require-span chat.request \
+  --require-span llm.chat \
+  --output artifacts/traces/rag.json
+```
+
+Для multi-tool сценария добавьте `--require-span tool.call`. Скрипт ждёт до 30 секунд и падает при отсутствии обязательных spans вместо сохранения неполного доказательства.

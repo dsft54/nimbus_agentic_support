@@ -1,0 +1,107 @@
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [-00:01<00:00, -133.87it/s]
+ Container hw_3-support-1  Restarting
+ Container hw_3-support-1  Started
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+ Container hw_3-domain-1  Recreate
+ Container hw_3-domain-1  Recreated
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+ Container hw_3-postgres-1  Running
+ Container hw_3-jaeger-1  Running
+ Container hw_3-domain-1  Recreate
+ Container hw_3-domain-1  Recreated
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Healthy
+Technical scenario failures: dev-20
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-01 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-02 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-03 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-04 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-05 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-06 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-07 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-08 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-09 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-10 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-11 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-12 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-13 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-14 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-15 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-16 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-17 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-18 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-19 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-20 FAIL
+AssertionError: ('Required tools missing', {'get_ticket'}, ['get_account', 'get_service_status'])
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-21 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-22 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-23 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+dev-24 PASS
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}

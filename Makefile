@@ -4,7 +4,7 @@ COMPOSE := docker compose
 ATTEMPT ?= 1
 CONCURRENCY ?= 4
 
-.PHONY: up up-llm migrate seed index-knowledge reindex-memory health health-llm test down clean eval load judge release-check
+.PHONY: up up-llm migrate seed index-knowledge reindex-memory health health-llm test down clean eval load judge release-check check-document-update check-cancellation
 
 up:
 	$(COMPOSE) up -d --build --wait
@@ -32,6 +32,12 @@ index-knowledge:
 reindex-memory:
 	$(COMPOSE) run --rm support python scripts/reindex_memory.py
 
+check-document-update:
+	uv run python -m scripts.check_document_update
+
+check-cancellation:
+	uv run python -m scripts.check_cancellation
+
 health:
 	@$(COMPOSE) ps
 	@printf 'Support liveness: '
@@ -53,7 +59,7 @@ health:
 	@printf '\n'
 
 test:
-	uv run pytest -q
+	uv run --locked pytest -q
 
 down:
 	$(COMPOSE) --profile local-llm down --remove-orphans
@@ -86,3 +92,4 @@ release-check:
 	ALLOW_CASE_RESET=yes uv run python -m scripts.run_cases \
 		--cases data/cases_custom.jsonl \
 		--output artifacts/release-check.jsonl
+	$(MAKE) check-document-update

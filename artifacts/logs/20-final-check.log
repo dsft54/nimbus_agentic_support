@@ -1,0 +1,28 @@
+........................................................................ [ 63%]
+.........................................                                [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /home/user/study_2/mlops/hw_3/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+113 passed, 1 warning in 4.96s
+OK: 27 documents; 22 current; 4 identities; 48 scenarios.
+Fixture consistency only; application correctness and LLM quality are not evaluated.
+Resolved 97 packages in 0.98ms
+NAME              IMAGE                                                                                       COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+hw_3-domain-1     hw_3-domain                                                                                 "uvicorn nimbusdesk_…"   domain     10 minutes ago   Up 10 minutes (healthy)   8000/tcp, 127.0.0.1:8002->8002/tcp
+hw_3-jaeger-1     jaegertracing/all-in-one:1.62.0                                                             "/go/bin/all-in-one-…"   jaeger     10 minutes ago   Up 10 minutes             4317/tcp, 5775/udp, 5778/tcp, 9411/tcp, 14250/tcp, 127.0.0.1:4318->4318/tcp, 14268/tcp, 127.0.0.1:16686->16686/tcp, 6831-6832/udp
+hw_3-llm-1        vllm/vllm-openai:v0.33.0                                                                    "vllm serve --model …"   llm        10 minutes ago   Up 10 minutes (healthy)   127.0.0.1:8001->8000/tcp
+hw_3-postgres-1   pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f   "docker-entrypoint.s…"   postgres   10 minutes ago   Up 10 minutes (healthy)   127.0.0.1:15432->5432/tcp
+hw_3-support-1    hw_3-support                                                                                "uvicorn nimbusdesk_…"   support    10 minutes ago   Up 10 minutes (healthy)   127.0.0.1:8000->8000/tcp
+Support liveness: {"status":"ok","service":"support"}
+Support dependencies: {"status":"ok","database":"ok"}
+Domain liveness: {"status":"ok","service":"domain"}
+Domain dependencies: {"status":"ok","database":"ok"}
+Support LLM: {"status":"ok","llm":"available","model":"qwen2.5-7b-instruct"} HTTP 200
+Jaeger UI: HTTP 200
+LLM HTTP 200
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+c7f2a91d4e10 (head)

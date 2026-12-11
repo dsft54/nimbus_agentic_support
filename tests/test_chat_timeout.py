@@ -135,3 +135,36 @@ async def test_disconnect_cancels_running_generation(
 
     assert events
     assert cancelled.is_set()
+
+
+@pytest.mark.asyncio
+async def test_disconnect_does_not_overwrite_timeout_state(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    record = SupportRequest(
+        request_id="R-timeout", conversation_id="C1", user_id="alice",
+        idempotency_key="key", request_hash="hash",
+        state="limit_exceeded", error_code="request_timeout", attempt=1,
+    )
+
+    class FakeSession:
+        async def get(self, model, request_id):
+            return record
+
+        async def commit(self):
+            raise AssertionError("Timed-out request must not be overwritten")
+
+    class SessionContext:
+        async def __aenter__(self):
+            return FakeSession()
+
+        async def __aexit__(self, *args):
+            return None
+
+    monkeypatch.setattr(chat_api, "session_factory", lambda: SessionContext())
+    await chat_api.finalize_request(
+        record.request_id, record.conversation_id, "cancelled", "partial",
+        "client_disconnected", {}, started=0.0, ttft_ms=None, trace_id="trace",
+    )
+    assert record.state == "limit_exceeded"
+    assert record.error_code == "request_timeout"

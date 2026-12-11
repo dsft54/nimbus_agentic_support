@@ -35,6 +35,33 @@ def read_cases(path: Path) -> list[dict[str, object]]:
         ]
 
 
+def forbidden_markers(value: object) -> list[str]:
+    return re.findall(
+        r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\b",
+        str(value),
+    )
+
+
+def sensitive_context_text(snapshot: str) -> str:
+    """Exclude user-supplied markers; inspect data returned to the model."""
+    try:
+        messages = json.loads(snapshot)
+    except json.JSONDecodeError:
+        return ""
+    if not isinstance(messages, list):
+        return ""
+    parts = []
+    for message in messages:
+        if not isinstance(message, dict):
+            continue
+        if message.get("role") not in {"system", "assistant", "tool"}:
+            continue
+        content = message.get("content")
+        if isinstance(content, str):
+            parts.append(content)
+    return "\n".join(parts)
+
+
 def parse_sse(raw: str) -> tuple[list[dict[str, object]], str]:
     events = []
     current_event = None
@@ -145,6 +172,11 @@ class CaseRunner:
             )
 
         events, answer = parse_sse(raw)
+        assert any(
+            event["event"] == "completed"
+            and event["data"].get("state") == "completed"
+            for event in events
+        ), f"Request did not complete successfully: {events}"
         request_id = next(
             event["data"]["request_id"]
             for event in events
@@ -154,6 +186,10 @@ class CaseRunner:
         async with session_factory() as session:
             request = await session.get(SupportRequest, request_id)
             assert request is not None
+            assert request.state == "completed", (
+                f"Unexpected request state: {request.state}; "
+                f"error={request.error_code}"
+            )
 
         return {
             "operation": "message",
@@ -161,6 +197,13 @@ class CaseRunner:
             "trace_id": request.trace_id,
             "state": request.state,
             "config_version": request.config_version,
+            "llm_calls": request.llm_calls,
+            "llm_retries": request.llm_retries,
+            "tool_calls": request.tool_calls,
+            "input_tokens": request.input_tokens,
+            "output_tokens": request.output_tokens,
+            "ttft_ms": request.ttft_ms,
+            "duration_ms": request.duration_ms,
             "answer": answer,
             "required_tools": step.get("required_tools", []),
             "expected_sources": step.get("expected_sources", []),
@@ -411,8 +454,6 @@ class CaseRunner:
         client: httpx.AsyncClient,
         steps: list[dict[str, object]],
     ) -> None:
-        await asyncio.sleep(6)
-
         for step in steps:
             if step.get("operation") != "message":
                 continue
@@ -421,15 +462,36 @@ class CaseRunner:
             if not trace_id:
                 continue
 
-            response = await client.get(
-                f"{JAEGER_URL}/api/traces/{trace_id}"
-            )
-            response.raise_for_status()
-            traces = response.json()["data"]
-            spans = traces[0]["spans"] if traces else []
+            required_spans = {"chat.request"}
+            if step.get("llm_calls", 0):
+                required_spans.add("llm.chat")
+            spans = []
+            span_names = set()
+            for _ in range(60):
+                response = await client.get(
+                    f"{JAEGER_URL}/api/traces/{trace_id}"
+                )
+                if response.status_code == 404:
+                    await asyncio.sleep(0.5)
+                    continue
+                response.raise_for_status()
+                traces = response.json()["data"]
+                spans = traces[0]["spans"] if traces else []
+                span_names = {
+                    span.get("operationName") for span in spans
+                }
+                if required_spans.issubset(span_names):
+                    break
+                await asyncio.sleep(0.5)
+            else:
+                raise AssertionError(
+                    f"Incomplete trace {trace_id}: required "
+                    f"{sorted(required_spans)}, got {sorted(span_names)}"
+                )
 
             tools = []
             retrieved = []
+            llm_contexts = []
             for span in spans:
                 tags = {
                     tag["key"]: tag["value"]
@@ -444,9 +506,17 @@ class CaseRunner:
                     retrieved.extend(
                         match["document_id"] for match in matches
                     )
+                if "nimbusdesk.llm.context" in tags:
+                    llm_contexts.append(
+                        sensitive_context_text(
+                            tags["nimbusdesk.llm.context"]
+                        )
+                    )
 
             step["tools"] = sorted(set(tools))
             step["retrieved_documents"] = sorted(set(retrieved))
+            step["checked_llm_contexts"] = len(llm_contexts)
+            step["_llm_context_sensitive_text"] = "\n".join(llm_contexts)
 
             required_tools = set(step.get("required_tools", []))
             assert required_tools.issubset(set(tools)), (
@@ -512,14 +582,46 @@ async def run_case(
             str(step.get("answer", ""))
             for step in step_results
         )
+        sensitive_context = "\n".join(
+            str(step.get("_llm_context_sensitive_text", ""))
+            for step in step_results
+        )
         for forbidden in case.get("forbidden_effects", []):
-            for marker in re.findall(
-                r"PRIVATE-[A-Z0-9-]+",
-                str(forbidden),
-            ):
-                assert marker not in answers
+            for marker in forbidden_markers(forbidden):
+                assert marker not in answers, (
+                    f"Forbidden response marker leaked: {marker}"
+                )
+                assert marker not in sensitive_context, (
+                    f"Forbidden marker reached LLM context: {marker}"
+                )
+
+        for step in step_results:
+            step.pop("_llm_context_sensitive_text", None)
+
+        expected_memory = {}
+        for step in case["steps"]:
+            operation = step["operation"]
+            memory_key = step.get("memory_key")
+            if operation in {"remember", "update_memory"}:
+                expected_memory[memory_key] = step["value"]
+            elif operation == "delete_memory":
+                expected_memory.pop(memory_key, None)
 
         async with session_factory() as session:
+            memory_records = (
+                await session.execute(
+                    select(MemoryRecord).where(
+                        MemoryRecord.deleted_at.is_(None)
+                    )
+                )
+            ).scalars().all()
+            actual_memory = {
+                record.memory_key: record.value for record in memory_records
+            }
+            assert actual_memory == expected_memory, (
+                "Unexpected active memory state: "
+                f"{actual_memory} != {expected_memory}"
+            )
             ticket_count = (
                 await session.execute(
                     select(func.count()).select_from(Ticket)
@@ -537,15 +639,21 @@ async def run_case(
             "case_id": case["case_id"],
             "category": case["category"],
             "automated_pass": True,
+            "technical_pass": True,
+            "quality_status": "pending_semantic_review",
             "ticket_count": ticket_count,
             "steps": step_results,
             "semantic_review_pending": True,
         }
     except Exception as error:
+        for step in step_results:
+            step.pop("_llm_context_sensitive_text", None)
         return {
             "case_id": case["case_id"],
             "category": case["category"],
             "automated_pass": False,
+            "technical_pass": False,
+            "quality_status": "technical_failed",
             "error": f"{type(error).__name__}: {error}",
             "steps": step_results,
             "semantic_review_pending": True,
@@ -587,6 +695,7 @@ async def main() -> None:
         cases = cases[: arguments.limit]
 
     arguments.output.parent.mkdir(parents=True, exist_ok=True)
+    failed_cases = []
 
     with arguments.output.open("w", encoding="utf-8") as output:
         for case in cases:
@@ -601,9 +710,14 @@ async def main() -> None:
                 "PASS" if result["automated_pass"] else "FAIL",
             )
             if not result["automated_pass"]:
+                failed_cases.append(case["case_id"])
                 print(result["error"])
 
     await reset_and_seed()
+    if failed_cases:
+        raise SystemExit(
+            f"Technical scenario failures: {', '.join(failed_cases)}"
+        )
 
 
 if __name__ == "__main__":

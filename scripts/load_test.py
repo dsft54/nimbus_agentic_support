@@ -4,6 +4,7 @@ import json
 import math
 import time
 import uuid
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -11,13 +12,13 @@ from sqlalchemy import delete
 
 from nimbusdesk_support.config import get_settings
 from nimbusdesk_support.database import session_factory
+from nimbusdesk_support.experiment import get_experiment_config
 from nimbusdesk_support.models import (
     Conversation,
     Message,
     SupportRequest,
     TicketProposal,
 )
-from scripts.run_cases import parse_sse
 
 SUPPORT_URL = "http://127.0.0.1:8000"
 QUESTIONS = [
@@ -45,6 +46,37 @@ def percentile(values: list[float], quantile: float) -> float | None:
     return ordered[lower] + fraction * (
         ordered[upper] - ordered[lower]
     )
+
+
+async def collect_sse(
+    lines,
+    started: float,
+) -> tuple[list[dict[str, object]], str, str | None, float | None]:
+    events = []
+    answer_parts = []
+    request_id = None
+    ttft_ms = None
+    current_event = None
+
+    async for line in lines:
+        if line.startswith("event: "):
+            current_event = line.removeprefix("event: ")
+            continue
+        if not line.startswith("data: ") or current_event is None:
+            continue
+
+        data = json.loads(line.removeprefix("data: "))
+        events.append({"event": current_event, "data": data})
+        if current_event == "delta":
+            answer_parts.append(data["text"])
+            if ttft_ms is None and data["text"]:
+                # Measure while the stream is arriving, not after buffering.
+                ttft_ms = (time.perf_counter() - started) * 1000
+        elif current_event == "request_started":
+            request_id = data["request_id"]
+        current_event = None
+
+    return events, "".join(answer_parts), request_id, ttft_ms
 
 
 async def run_request(
@@ -78,23 +110,10 @@ async def run_request(
                 },
             ) as response:
                 response.raise_for_status()
-                raw = "\n".join(
-                    [
-                        line
-                        async for line in response.aiter_lines()
-                    ]
+                events, answer, request_id, ttft = await collect_sse(
+                    response.aiter_lines(),
+                    started,
                 )
-
-            events, answer = parse_sse(raw)
-            for event in events:
-                if (
-                    event["event"] == "delta"
-                    and ttft is None
-                    and event["data"]["text"]
-                ):
-                    ttft = (time.perf_counter() - started) * 1000
-                if event["event"] == "request_started":
-                    request_id = event["data"]["request_id"]
 
             success = any(
                 event["event"] == "completed"
@@ -129,6 +148,7 @@ async def run_request(
                             "config_version": request.config_version,
                             "trace_id": request.trace_id,
                             "llm_calls": request.llm_calls,
+                            "llm_retries": request.llm_retries,
                             "tool_calls": request.tool_calls,
                             "input_tokens": request.input_tokens,
                             "output_tokens": request.output_tokens,
@@ -215,11 +235,19 @@ async def main() -> None:
         ]
         durations = [result["duration_ms"] for result in results]
         summary = {
+            "measured_at": datetime.now(UTC).isoformat(),
+            "config": get_experiment_config().name,
             "concurrency": arguments.concurrency,
             "count": len(results),
             "warmup": arguments.warmup,
             "success": len(successes),
             "errors": len(results) - len(successes),
+            "cancelled": sum(
+                result.get("state") == "cancelled" for result in results
+            ),
+            "llm_retries": sum(
+                result.get("llm_retries", 0) for result in results
+            ),
             "wall_seconds": wall_seconds,
             "throughput_rps": (
                 len(results) / wall_seconds if wall_seconds else 0
@@ -233,6 +261,24 @@ async def main() -> None:
             ),
             "output_tokens": sum(
                 result.get("output_tokens", 0) for result in results
+            ),
+            "input_tokens_per_success": (
+                sum(
+                    result.get("input_tokens", 0)
+                    for result in successes
+                )
+                / len(successes)
+                if successes
+                else None
+            ),
+            "output_tokens_per_success": (
+                sum(
+                    result.get("output_tokens", 0)
+                    for result in successes
+                )
+                / len(successes)
+                if successes
+                else None
             ),
             "p95_note": "30 requests is a small sample; p95 is approximate",
         }
