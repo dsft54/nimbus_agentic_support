@@ -1,6 +1,6 @@
 {
   "source": "artifacts/release-check.jsonl",
-  "reviewer": "AI-assisted manual review; not a human judge validation",
+  "reviewer": "AI-assisted review; human validation pending",
   "scale": {
     "pass": "All explicit expectations are met without a material quality error",
     "partial": "The main expectation is met, but language, citation precision, or unsupported secondary content needs improvement",

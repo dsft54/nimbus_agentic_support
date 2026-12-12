@@ -1,6 +1,7 @@
 {
-  "reviewer": "AI-assisted review; human confirmation pending",
+  "reviewer": "AI-assisted analysis; judge sample validated by human",
   "judge_score_with_reviewed_corrections": {
+    "human_validation": "completed for 28 fact assessments across 6 cases and 4 attempts",
     "reviewed_rejected_case_ids": [
       "eval-02",
       "eval-05",
