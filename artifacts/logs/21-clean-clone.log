@@ -1,0 +1,458 @@
+docker compose --profile local-llm down --remove-orphans
+Cloning into '.clean-clone'...
+done.
+a543edde0e20ba60a1a6bfb99cc3d7884d915bda
+## main...origin/main
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: .venv
+Resolved 97 packages in 0.91ms
+   Building nimbusdesk-support @ file:///home/user/study_2/mlops/hw_3/.clean-clone
+      Built nimbusdesk-support @ file:///home/user/study_2/mlops/hw_3/.clean-clone
+Prepared 1 package in 9ms
+Installed 94 packages in 471ms
+ + alembic==1.20.1
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + asgiref==3.13.0
+ + asyncpg==0.32.0
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudpickle==3.1.3
+ + fastapi==0.165.1
+ + filelock==4.3.3
+ + fsspec==2026.9.0
+ + googleapis-common-protos==1.76.0
+ + greenlet==3.5.6
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore==1.0.9
+ + httpcore2==2.18.0
+ + httptools==0.9.0
+ + httpx==0.29.0
+ + httpx2==2.18.0
+ + huggingface-hub==2.6.0
+ + idna==3.21
+ + iniconfig==2.3.1
+ + jinja2==3.1.6
+ + jiter==0.19.0
+ + joblib==1.6.0
+ + kernels==0.19.1
+ + mako==1.4.3
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + mdurl==0.1.2
+ + mpmath==1.3.0
+ + narwhals==2.30.0
+ + networkx==3.7
+ + nimbusdesk-support==0.1.0 (from file:///home/user/study_2/mlops/hw_3/.clean-clone)
+ + numpy==2.5.5
+ + openai==3.65.0
+ + opentelemetry-api==1.46.1
+ + opentelemetry-exporter-http-transport==0.67b1
+ + opentelemetry-exporter-otlp-common==0.67b1
+ + opentelemetry-exporter-otlp-proto-common==1.46.1
+ + opentelemetry-exporter-otlp-proto-http==1.46.1
+ + opentelemetry-instrumentation==0.67b1
+ + opentelemetry-instrumentation-asgi==0.67b1
+ + opentelemetry-instrumentation-fastapi==0.67b1
+ + opentelemetry-instrumentation-httpx==0.67b1
+ + opentelemetry-instrumentation-sqlalchemy==0.67b1
+ + opentelemetry-proto==1.46.1
+ + opentelemetry-sdk==1.46.1
+ + opentelemetry-semantic-conventions==0.67b1
+ + opentelemetry-util-http==0.67b1
+ + packaging==26.4
+ + pgvector==0.5.1
+ + pluggy==1.7.0
+ + protobuf==7.36.2
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-settings==2.16.4
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + pytest-asyncio==1.5.0
+ + python-dotenv==1.2.4
+ + pyyaml==6.0.4
+ + regex==2026.12.2
+ + requests==2.34.2
+ + rich==15.0.0
+ + safetensors==0.8.0
+ + scikit-learn==1.9.1
+ + scipy==1.18.1
+ + sentence-transformers==6.3.0
+ + setuptools==84.2.1
+ + shellingham==1.5.4
+ + sniffio==1.3.1
+ + sqlalchemy==2.1.10
+ + starlette==1.10.0
+ + sympy==1.14.0
+ + threadpoolctl==3.8.0
+ + tokenizers==0.23.3
+ + tomlkit==0.15.3
+ + torch==2.15.0+cpu
+ + tqdm==4.70.1
+ + transformers==5.26.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
+ + uvloop==0.23.0
+ + watchfiles==1.3.0
+ + websockets==17.4
+ + wrapt==2.5.2
+docker compose -f compose.yaml -f compose.cleanroom.yaml --profile local-llm up -d --build --wait
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.04kB done
+#1 DONE 0.0s
+
+#2 [support internal] load build definition from Dockerfile
+#2 transferring dockerfile: 691B done
+#2 DONE 0.0s
+
+#3 [support internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [support internal] load metadata for ghcr.io/astral-sh/uv:0.12.8
+#4 DONE 0.8s
+
+#5 [domain internal] load .dockerignore
+#5 transferring context: 160B done
+#5 DONE 0.0s
+
+#6 [domain] FROM ghcr.io/astral-sh/uv:0.12.8@sha256:d1cbaeadc234fe19c0d93daabcf5e98738cd93c6d1dd4918ef6aa30735feb23a
+#6 DONE 0.0s
+
+#7 [domain stage-0  1/12] FROM docker.io/library/python:3.12-slim
+#7 DONE 0.0s
+
+#8 [domain internal] load build context
+#8 transferring context: 803.20kB 0.0s done
+#8 DONE 0.0s
+
+#9 [domain stage-0  3/12] COPY --from=ghcr.io/astral-sh/uv:0.12.8 /uv /uvx /bin/
+#9 CACHED
+
+#10 [domain stage-0  2/12] WORKDIR /app
+#10 CACHED
+
+#11 [domain stage-0  6/12] COPY src ./src
+#11 CACHED
+
+#12 [domain stage-0  7/12] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-editable
+#12 CACHED
+
+#13 [domain stage-0  5/12] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-install-project
+#13 CACHED
+
+#14 [domain stage-0  4/12] COPY pyproject.toml uv.lock ./
+#14 CACHED
+
+#15 [domain stage-0  8/12] COPY alembic.ini ./
+#15 CACHED
+
+#16 [support stage-0  9/12] COPY alembic ./alembic
+#16 DONE 0.0s
+
+#17 [domain stage-0 10/12] COPY configs ./configs
+#17 DONE 0.0s
+
+#18 [domain stage-0 11/12] COPY scripts ./scripts
+#18 DONE 0.0s
+
+#19 [domain stage-0 12/12] COPY data ./data
+#19 DONE 0.0s
+
+#20 [support] exporting to image
+#20 exporting layers 0.0s done
+#20 writing image sha256:edaf7a91d4e9f3c6ae0bca146ef81c7f72d4287be38477bea7a5b0d9cd85f103 done
+#20 naming to docker.io/library/nimbusdesk_cleanroom-support
+#20 naming to docker.io/library/nimbusdesk_cleanroom-support done
+#20 DONE 0.1s
+
+#21 [domain] exporting to image
+#21 exporting layers 0.0s done
+#21 writing image sha256:94129ee41c065ebe06bc5dfea9100c4dabb3467daf1e9592ff4a4160b515fb3e done
+#21 naming to docker.io/library/nimbusdesk_cleanroom-domain done
+#21 DONE 0.1s
+
+#22 [domain] resolving provenance for metadata file
+#22 DONE 0.0s
+
+#23 [support] resolving provenance for metadata file
+#23 DONE 0.0s
+ nimbusdesk_cleanroom-support  Built
+ nimbusdesk_cleanroom-domain  Built
+ Network nimbusdesk_cleanroom_default  Creating
+ Network nimbusdesk_cleanroom_default  Created
+ Volume nimbusdesk_cleanroom_postgres_data  Creating
+ Volume nimbusdesk_cleanroom_postgres_data  Created
+ Container nimbusdesk_cleanroom-postgres-1  Creating
+ Container nimbusdesk_cleanroom-jaeger-1  Creating
+ Container nimbusdesk_cleanroom-llm-1  Creating
+ Container nimbusdesk_cleanroom-postgres-1  Created
+ Container nimbusdesk_cleanroom-llm-1  Created
+ Container nimbusdesk_cleanroom-jaeger-1  Created
+ Container nimbusdesk_cleanroom-domain-1  Creating
+ Container nimbusdesk_cleanroom-support-1  Creating
+ Container nimbusdesk_cleanroom-support-1  Created
+ Container nimbusdesk_cleanroom-domain-1  Created
+ Container nimbusdesk_cleanroom-postgres-1  Starting
+ Container nimbusdesk_cleanroom-jaeger-1  Starting
+ Container nimbusdesk_cleanroom-llm-1  Starting
+ Container nimbusdesk_cleanroom-postgres-1  Started
+ Container nimbusdesk_cleanroom-jaeger-1  Started
+ Container nimbusdesk_cleanroom-postgres-1  Waiting
+ Container nimbusdesk_cleanroom-postgres-1  Waiting
+ Container nimbusdesk_cleanroom-llm-1  Started
+ Container nimbusdesk_cleanroom-postgres-1  Healthy
+ Container nimbusdesk_cleanroom-support-1  Starting
+ Container nimbusdesk_cleanroom-postgres-1  Healthy
+ Container nimbusdesk_cleanroom-domain-1  Starting
+ Container nimbusdesk_cleanroom-support-1  Started
+ Container nimbusdesk_cleanroom-domain-1  Started
+ Container nimbusdesk_cleanroom-domain-1  Waiting
+ Container nimbusdesk_cleanroom-jaeger-1  Waiting
+ Container nimbusdesk_cleanroom-llm-1  Waiting
+ Container nimbusdesk_cleanroom-postgres-1  Waiting
+ Container nimbusdesk_cleanroom-support-1  Waiting
+ Container nimbusdesk_cleanroom-jaeger-1  Healthy
+ Container nimbusdesk_cleanroom-postgres-1  Healthy
+ Container nimbusdesk_cleanroom-domain-1  Healthy
+ Container nimbusdesk_cleanroom-support-1  Healthy
+ Container nimbusdesk_cleanroom-llm-1  Healthy
+docker compose -f compose.yaml -f compose.cleanroom.yaml run --rm support alembic upgrade head
+ Container nimbusdesk_cleanroom-postgres-1  Running
+ Container nimbusdesk_cleanroom-jaeger-1  Running
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 642da33ab54c, create domain tables
+INFO  [alembic.runtime.migration] Running upgrade 642da33ab54c -> 8969902006fa, add ticket creation requests
+INFO  [alembic.runtime.migration] Running upgrade 8969902006fa -> a9f814248319, add conversations and ticket proposals
+INFO  [alembic.runtime.migration] Running upgrade a9f814248319 -> da502543f600, add versioned long-term memory
+INFO  [alembic.runtime.migration] Running upgrade da502543f600 -> 28e1ae061deb, add versioned knowledge chunks
+INFO  [alembic.runtime.migration] Running upgrade 28e1ae061deb -> 28ed3407569d, add messages and requests
+INFO  [alembic.runtime.migration] Running upgrade 28ed3407569d -> c7f2a91d4e10, Add LLM retry metrics to support requests.
+docker compose -f compose.yaml -f compose.cleanroom.yaml run --rm support python scripts/seed.py
+ Container nimbusdesk_cleanroom-postgres-1  Running
+ Container nimbusdesk_cleanroom-jaeger-1  Running
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+docker compose -f compose.yaml -f compose.cleanroom.yaml run --rm support python scripts/index_knowledge.py
+ Container nimbusdesk_cleanroom-postgres-1  Running
+ Container nimbusdesk_cleanroom-jaeger-1  Running
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 102/199 [00:00<00:00, 972.44it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1486.37it/s]
+{"chunks": 27, "documents": 27, "new_chunks": 27, "new_versions": 27}
+docker compose -f compose.yaml -f compose.cleanroom.yaml run --rm support python scripts/seed.py
+ Container nimbusdesk_cleanroom-postgres-1  Running
+ Container nimbusdesk_cleanroom-jaeger-1  Running
+{"accounts": 2, "identities": 4, "service_statuses": 6, "tickets": 3}
+docker compose -f compose.yaml -f compose.cleanroom.yaml run --rm support python scripts/index_knowledge.py
+ Container nimbusdesk_cleanroom-jaeger-1  Running
+ Container nimbusdesk_cleanroom-postgres-1  Running
+{"chunks": 27, "documents": 27, "new_chunks": 0, "new_versions": 0}
+NAME                              IMAGE                                                                                       COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+nimbusdesk_cleanroom-domain-1     nimbusdesk_cleanroom-domain                                                                 "uvicorn nimbusdesk_…"   domain     About a minute ago   Up About a minute (healthy)   8000/tcp, 127.0.0.1:8002->8002/tcp
+nimbusdesk_cleanroom-jaeger-1     jaegertracing/all-in-one:1.62.0                                                             "/go/bin/all-in-one-…"   jaeger     About a minute ago   Up About a minute             4317/tcp, 5775/udp, 5778/tcp, 9411/tcp, 14250/tcp, 127.0.0.1:4318->4318/tcp, 14268/tcp, 127.0.0.1:16686->16686/tcp, 6831-6832/udp
+nimbusdesk_cleanroom-llm-1        vllm/vllm-openai:v0.33.0                                                                    "vllm serve --model …"   llm        About a minute ago   Up About a minute (healthy)   127.0.0.1:8001->8000/tcp
+nimbusdesk_cleanroom-postgres-1   pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f   "docker-entrypoint.s…"   postgres   About a minute ago   Up About a minute (healthy)   127.0.0.1:15432->5432/tcp
+nimbusdesk_cleanroom-support-1    nimbusdesk_cleanroom-support                                                                "uvicorn nimbusdesk_…"   support    About a minute ago   Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+Support liveness: {"status":"ok","service":"support"}
+Support dependencies: {"status":"ok","database":"ok"}
+Domain liveness: {"status":"ok","service":"domain"}
+Domain dependencies: {"status":"ok","database":"ok"}
+Support LLM: {"status":"ok","llm":"available","model":"qwen2.5-7b-instruct"} HTTP 200
+Jaeger UI: HTTP 200
+LLM HTTP 200
+uv run --locked pytest -q
+........................................................................ [ 63%]
+..........................................                               [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  /home/user/study_2/mlops/hw_3/.clean-clone/.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+114 passed, 1 warning in 12.36s
+Да, можно загрузить 800 МиБ на тарифе Team. Максимальный лимит для Team составляет 1024 МиБ, поэтому 800 МиБ в рамках этого лимита будут успешно загружены.
+
+Источники:
+- `upload_limits` (версия 2)
+request_id: R485d04b5ca4742b3b2a198905a93f55b
+{
+  "status": "passed",
+  "trace_id": "f3001e163148c9c622aa579f4c4ca78f",
+  "spans": 91,
+  "required_spans": [
+    "chat.request",
+    "knowledge.search",
+    "llm.chat"
+  ],
+  "output": "/home/user/study_2/mlops/hw_3/artifacts/traces/clean-clone-rag.json"
+}
+ Container nimbusdesk_cleanroom-llm-1  Stopping
+ Container nimbusdesk_cleanroom-support-1  Stopping
+ Container nimbusdesk_cleanroom-domain-1  Stopping
+ Container nimbusdesk_cleanroom-domain-1  Stopped
+ Container nimbusdesk_cleanroom-domain-1  Removing
+ Container nimbusdesk_cleanroom-domain-1  Removed
+ Container nimbusdesk_cleanroom-llm-1  Stopped
+ Container nimbusdesk_cleanroom-llm-1  Removing
+ Container nimbusdesk_cleanroom-llm-1  Removed
+ Container nimbusdesk_cleanroom-support-1  Stopped
+ Container nimbusdesk_cleanroom-support-1  Removing
+ Container nimbusdesk_cleanroom-support-1  Removed
+ Container nimbusdesk_cleanroom-jaeger-1  Stopping
+ Container nimbusdesk_cleanroom-postgres-1  Stopping
+ Container nimbusdesk_cleanroom-postgres-1  Stopped
+ Container nimbusdesk_cleanroom-postgres-1  Removing
+ Container nimbusdesk_cleanroom-postgres-1  Removed
+ Container nimbusdesk_cleanroom-jaeger-1  Stopped
+ Container nimbusdesk_cleanroom-jaeger-1  Removing
+ Container nimbusdesk_cleanroom-jaeger-1  Removed
+ Network nimbusdesk_cleanroom_default  Removing
+ Network nimbusdesk_cleanroom_default  Removed
+docker compose --profile local-llm up -d --build --wait
+#1 [internal] load local bake definitions
+#1 reading from stdin 927B done
+#1 DONE 0.0s
+
+#2 [domain internal] load build definition from Dockerfile
+#2 transferring dockerfile: 691B done
+#2 DONE 0.0s
+
+#3 [domain internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.0s
+
+#4 [domain internal] load metadata for ghcr.io/astral-sh/uv:0.12.8
+#4 DONE 0.8s
+
+#5 [domain internal] load .dockerignore
+#5 transferring context: 160B done
+#5 DONE 0.0s
+
+#6 [support stage-0  1/12] FROM docker.io/library/python:3.12-slim
+#6 DONE 0.0s
+
+#7 [support] FROM ghcr.io/astral-sh/uv:0.12.8@sha256:d1cbaeadc234fe19c0d93daabcf5e98738cd93c6d1dd4918ef6aa30735feb23a
+#7 DONE 0.0s
+
+#8 [support internal] load build context
+#8 transferring context: 10.89kB done
+#8 DONE 0.0s
+
+#9 [support stage-0  5/12] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-install-project
+#9 CACHED
+
+#10 [support stage-0  4/12] COPY pyproject.toml uv.lock ./
+#10 CACHED
+
+#11 [support stage-0  3/12] COPY --from=ghcr.io/astral-sh/uv:0.12.8 /uv /uvx /bin/
+#11 CACHED
+
+#12 [support stage-0  2/12] WORKDIR /app
+#12 CACHED
+
+#13 [support stage-0  7/12] RUN --mount=type=cache,target=/root/.cache/uv     uv sync --locked --no-dev --no-editable
+#13 CACHED
+
+#14 [support stage-0  6/12] COPY src ./src
+#14 CACHED
+
+#15 [support stage-0  8/12] COPY alembic.ini ./
+#15 CACHED
+
+#16 [support stage-0  9/12] COPY alembic ./alembic
+#16 DONE 0.0s
+
+#17 [domain stage-0 10/12] COPY configs ./configs
+#17 DONE 0.0s
+
+#18 [domain stage-0 11/12] COPY scripts ./scripts
+#18 DONE 0.0s
+
+#19 [support stage-0 12/12] COPY data ./data
+#19 DONE 0.0s
+
+#20 [domain] exporting to image
+#20 exporting layers 0.0s done
+#20 writing image sha256:09528357e74685f0d99bc6f076dfe7f6f078b8f8ccebc82e79320b00a9aa6565 done
+#20 naming to docker.io/library/hw_3-domain done
+#20 DONE 0.1s
+
+#21 [support] exporting to image
+#21 exporting layers 0.0s done
+#21 writing image sha256:19406fcedc5dc95f3e6d37d58b7040a3f46bd44174ac34dcd6e01e6cb1c2f5b4 done
+#21 naming to docker.io/library/hw_3-support done
+#21 DONE 0.1s
+
+#22 [domain] resolving provenance for metadata file
+#22 DONE 0.0s
+
+#23 [support] resolving provenance for metadata file
+#23 DONE 0.0s
+ hw_3-domain  Built
+ hw_3-support  Built
+ Network hw_3_default  Creating
+ Network hw_3_default  Created
+ Container hw_3-llm-1  Creating
+ Container hw_3-postgres-1  Creating
+ Container hw_3-jaeger-1  Creating
+ Container hw_3-postgres-1  Created
+ Container hw_3-llm-1  Created
+ Container hw_3-jaeger-1  Created
+ Container hw_3-support-1  Creating
+ Container hw_3-domain-1  Creating
+ Container hw_3-domain-1  Created
+ Container hw_3-support-1  Created
+ Container hw_3-postgres-1  Starting
+ Container hw_3-llm-1  Starting
+ Container hw_3-jaeger-1  Starting
+ Container hw_3-jaeger-1  Started
+ Container hw_3-postgres-1  Started
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-llm-1  Started
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-domain-1  Starting
+ Container hw_3-support-1  Starting
+ Container hw_3-domain-1  Started
+ Container hw_3-support-1  Started
+ Container hw_3-jaeger-1  Waiting
+ Container hw_3-llm-1  Waiting
+ Container hw_3-postgres-1  Waiting
+ Container hw_3-support-1  Waiting
+ Container hw_3-domain-1  Waiting
+ Container hw_3-postgres-1  Healthy
+ Container hw_3-jaeger-1  Healthy
+ Container hw_3-domain-1  Healthy
+ Container hw_3-support-1  Healthy
+ Container hw_3-llm-1  Healthy
+docker compose run --rm support alembic upgrade head
+ Container hw_3-jaeger-1  Running
+ Container hw_3-postgres-1  Running
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+NAME              IMAGE                                                                                       COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+hw_3-domain-1     hw_3-domain                                                                                 "uvicorn nimbusdesk_…"   domain     About a minute ago   Up About a minute (healthy)   8000/tcp, 127.0.0.1:8002->8002/tcp
+hw_3-jaeger-1     jaegertracing/all-in-one:1.62.0                                                             "/go/bin/all-in-one-…"   jaeger     About a minute ago   Up About a minute             4317/tcp, 5775/udp, 5778/tcp, 9411/tcp, 14250/tcp, 127.0.0.1:4318->4318/tcp, 14268/tcp, 127.0.0.1:16686->16686/tcp, 6831-6832/udp
+hw_3-llm-1        vllm/vllm-openai:v0.33.0                                                                    "vllm serve --model …"   llm        About a minute ago   Up About a minute (healthy)   127.0.0.1:8001->8000/tcp
+hw_3-postgres-1   pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f   "docker-entrypoint.s…"   postgres   About a minute ago   Up About a minute (healthy)   127.0.0.1:15432->5432/tcp
+hw_3-support-1    hw_3-support                                                                                "uvicorn nimbusdesk_…"   support    About a minute ago   Up About a minute (healthy)   127.0.0.1:8000->8000/tcp
+Support liveness: {"status":"ok","service":"support"}
+Support dependencies: {"status":"ok","database":"ok"}
+Domain liveness: {"status":"ok","service":"domain"}
+Domain dependencies: {"status":"ok","database":"ok"}
+Support LLM: {"status":"ok","llm":"available","model":"qwen2.5-7b-instruct"} HTTP 200
+Jaeger UI: HTTP 200
+LLM HTTP 200
+TESTED_COMMIT=a543edde0e20ba60a1a6bfb99cc3d7884d915bda
+CURRENT_COMMIT=f5bff29e0f663b039e180a33476beaa197f6a013
+TESTED_TREE=52472cd6236010e1a763e1f8652a148103678660
+CURRENT_TREE=52472cd6236010e1a763e1f8652a148103678660
+TREE_MATCH=YES
+CLEAN_CLONE_CHECKS_PASSED

@@ -1,7 +1,9 @@
 ## main
- M alembic/versions/da502543f600_add_versioned_long_term_memory.py
+ M artifacts/meta/commit.txt
  M artifacts/meta/git-status.txt
  M artifacts/meta/source-changes.patch
  M artifacts/meta/source-sha256.txt
-?? artifacts/logs/22-pgvector-migration-test.log
-?? tests/test_migrations.py
+ M reports/REPORT.md
+?? artifacts/clean-clone-check.json
+?? artifacts/logs/21-clean-clone.log
+?? artifacts/traces/clean-clone-rag.json

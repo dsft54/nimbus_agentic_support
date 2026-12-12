@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "tested_commit": "a543edde0e20ba60a1a6bfb99cc3d7884d915bda",
+  "tested_tree": "52472cd6236010e1a763e1f8652a148103678660",
+  "equivalent_source_commit_at_cleanup": "f5bff29e0f663b039e180a33476beaa197f6a013",
+  "equivalent_source_tree_at_cleanup": "52472cd6236010e1a763e1f8652a148103678660",
+  "source_trees_equal": true,
+  "checks": {
+    "uv_sync_locked": "passed",
+    "docker_build_and_up_llm": "passed",
+    "fresh_postgres_migrations": "all migrations through c7f2a91d4e10 applied on an empty volume",
+    "seed_first": "3 tickets; 27 new chunks and 27 new versions",
+    "seed_second": "3 tickets; 0 new chunks and 0 new versions",
+    "health": "support/domain/database/LLM/Jaeger HTTP 200",
+    "unit_tests": "114 passed",
+    "real_rag": "completed; answer includes 1024 MiB and upload_limits version 2",
+    "trace_export": "passed with chat.request, knowledge.search and llm.chat"
+  },
+  "request_id": "R485d04b5ca4742b3b2a198905a93f55b",
+  "trace": {
+    "trace_id": "f3001e163148c9c622aa579f4c4ca78f",
+    "spans": 91,
+    "output": "artifacts/traces/clean-clone-rag.json"
+  },
+  "notes": [
+    "The first empty-database attempt failed with type vector does not exist; CREATE EXTENSION IF NOT EXISTS vector was added before the first vector table and a regression test was added.",
+    "The functional clean-clone checks completed before the commit equality guard failed because the original HEAD changed during the run. The tested and current source trees were then explicitly verified to be identical, so no LLM rerun was needed.",
+    "The clean-room clone and its dedicated PostgreSQL volume were removed after verification. The original nimbusdesk_postgres_data and nimbusdesk_huggingface_cache volumes were preserved.",
+    "The original hw_3 project was restored with CONFIG=baseline and passed make health health-llm."
+  ],
+  "logs": "artifacts/logs/21-clean-clone.log",
+  "initial_failure_log": "artifacts/attempts/clean-clone-before-pgvector-fix.log"
+}
