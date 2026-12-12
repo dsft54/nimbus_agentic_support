@@ -51,7 +51,7 @@ uv run python -m scripts.check_rollback
 
 Гипотеза и критерии зафиксированы в `../configs/EXPERIMENT.md` до новых eval/load прогонов.
 
-Единственное поведенческое изменение: `knowledge_ranking: vector` → `hybrid`. Модель, prompt `support-v1`, corpus, embeddings, top-k=4, память и лимиты одинаковы. `temperature=0`; seed отдельно не зафиксирован, поэтому побайтовая детерминированность не предполагается.
+Единственное поведенческое изменение: `knowledge_ranking: vector` -> `hybrid`. Модель, prompt `support-v1`, corpus, embeddings, top-k=4, память и лимиты одинаковы. `temperature=0`; seed отдельно не зафиксирован, поэтому побайтовая детерминированность не предполагается.
 
 **Решение: оставить baseline, candidate не выпускать.** Recall и технические результаты одинаковы, подтверждённого улучшения качества нет. Различия latency небольшие и не являются преимуществом, оправдывающим переход. Это не означает production-readiness baseline: перечисленные ниже ошибки качества остаются обязательными для доработки.
 
@@ -170,13 +170,13 @@ p95 по 30 запросам приблизителен и не является
 | Unit | 114 passed | `../artifacts/logs/21-clean-clone.log`, `../artifacts/logs/22-pgvector-migration-test.log` |
 | Release-check | 12/12 custom technical pass | `../artifacts/release-check.jsonl`, `../artifacts/logs/08-release-check-final.log` |
 | Dev | 24/24 technical pass | `../artifacts/dev-all.jsonl`, `../artifacts/logs/09-dev-final.log` |
-| Document update | v1→v2, только v2 в поиске, chunks 2→2 при reindex | `../artifacts/document-update-check.json` |
+| Document update | v1->v2, только v2 в поиске, chunks 2->2 при reindex | `../artifacts/document-update-check.json` |
 | Cancellation | `cancelled/client_disconnected` | `../artifacts/cancel-check.json` |
-| Rollback | baseline→candidate→baseline, 4 сообщения сохранены, replay работает | `../artifacts/rollback-check.json` |
-| Seed после нового ticket | 4→4, ticket сохранён | `../artifacts/recovery-persistence-check.json` |
+| Rollback | baseline->candidate->baseline, 4 сообщения сохранены, replay работает | `../artifacts/rollback-check.json` |
+| Seed после нового ticket | 4->4, ticket сохранён | `../artifacts/recovery-persistence-check.json` |
 | Memory reindex | active embedding восстановлен; tombstone не проиндексирован и не найден | `../artifacts/memory-reindex-check.json` |
 | `make down` | Все project containers остановлены, включая LLM; оба volume сохранены | `../artifacts/recovery-persistence-check.json`, `../artifacts/logs/17-recovery-persistence.log` |
-| `make up-llm` после down | 2→2 сообщения, 4→4 tickets, сервисы healthy | там же |
+| `make up-llm` после down | 2->2 сообщения, 4->4 tickets, сервисы healthy | там же |
 
 ### Чистый клон
 

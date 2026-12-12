@@ -4,6 +4,3 @@
  M artifacts/meta/source-changes.patch
  M artifacts/meta/source-sha256.txt
  M reports/REPORT.md
-?? artifacts/clean-clone-check.json
-?? artifacts/logs/21-clean-clone.log
-?? artifacts/traces/clean-clone-rag.json
